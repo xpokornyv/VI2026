@@ -1,0 +1,29 @@
+query_set,query_id,query,engine,repeat,warmup,mean_ms,median_ms,min_ms,max_ms
+standard,chicken_pasta,chicken pasta,old,20,3,19.2155,19.6099,10.4084,25.669
+standard,chicken_pasta,chicken pasta,lucene_foodcom,20,3,5.7881,4.6058,3.3486,14.2324
+standard,chicken_pasta,chicken pasta,lucene_enriched_wiki,20,3,5.3208,5.3951,2.7936,7.8184
+standard,chocolate_cake,chocolate cake,old,20,3,9.8331,8.8552,7.0447,13.5805
+standard,chocolate_cake,chocolate cake,lucene_foodcom,20,3,2.9825,2.4774,2.0727,5.9081
+standard,chocolate_cake,chocolate cake,lucene_enriched_wiki,20,3,3.8777,4.0175,2.09,5.8458
+standard,mexican_chicken,mexican chicken,old,20,3,11.0742,10.4719,9.2221,15.6492
+standard,mexican_chicken,mexican chicken,lucene_foodcom,20,3,2.6409,2.2463,1.0849,6.9722
+standard,mexican_chicken,mexican chicken,lucene_enriched_wiki,20,3,3.089,3.1182,2.0953,4.24
+standard,italian_desserts,italian desserts,old,20,3,4.6499,5.0266,2.9489,5.4592
+standard,italian_desserts,italian desserts,lucene_foodcom,20,3,1.0391,0.8951,0.6703,1.6497
+standard,italian_desserts,italian desserts,lucene_enriched_wiki,20,3,2.0308,2.0586,1.3931,3.0255
+standard,root_vegetable_soup,root vegetable soup,old,20,3,17.5417,13.5309,11.0792,30.8451
+standard,root_vegetable_soup,root vegetable soup,lucene_foodcom,20,3,2.0191,2.1325,0.9927,3.1976
+standard,root_vegetable_soup,root vegetable soup,lucene_enriched_wiki,20,3,2.8376,2.6259,1.9378,7.0782
+standard,high_protein_breakfast,high protein breakfast,old,20,3,17.084,13.4205,11.9116,31.0538
+standard,high_protein_breakfast,high protein breakfast,lucene_foodcom,20,3,1.5129,1.0429,0.7448,3.5229
+standard,high_protein_breakfast,high protein breakfast,lucene_enriched_wiki,20,3,1.9075,1.7991,1.159,3.2709
+standard,lasanga,lasanga,old,20,3,0.0047,0.0047,0.0046,0.0052
+standard,lasanga,lasanga,lucene_foodcom,20,3,0.1002,0.0952,0.0816,0.1783
+standard,lasanga,lasanga,lucene_enriched_wiki,20,3,0.3712,0.3523,0.2632,0.6266
+special,fuzzy_lasagna,lasanga~2,lucene_foodcom,20,3,21.6705,21.3731,17.268,27.7807
+special,fuzzy_lasagna,lasanga~2,lucene_enriched,20,3,17.7356,17.1184,14.2823,22.5051
+special,wiki_mexican_chicken,ingredients:chicken AND dish_wiki_cuisines:mexican,lucene_enriched,20,3,1.294,1.3026,0.8693,1.6143
+special,wiki_italian_desserts,dish_wiki_course:dessert AND dish_origin:italy,lucene_enriched,20,3,0.9521,0.8643,0.6254,1.7824
+special,wiki_root_vegetable_soup,"soup AND ing_wiki_categories:""root vegetables""",lucene_enriched,20,3,5.7669,5.3825,3.1965,8.146
+special,filter_high_protein_breakfast,breakfast,lucene_foodcom,20,3,1.6188,1.6811,0.937,2.0004
+special,filter_high_protein_breakfast,breakfast,lucene_enriched,20,3,2.2853,1.7291,1.2125,10.2377

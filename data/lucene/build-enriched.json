@@ -1,0 +1,46 @@
+{
+  "variant": "enriched",
+  "lucene_version": "9.12.0",
+  "jvm_init_seconds": 0.769,
+  "recipes": {
+    "source": "data/recipes-live.tsv",
+    "rows_read": 19990,
+    "invalid_rows": 0,
+    "duplicate_rows": 0,
+    "recipes": 19990,
+    "missing_numeric": {
+      "cook_time_minutes": 2634,
+      "rating": 4711,
+      "review_count": 4711
+    },
+    "invalid_numeric": {}
+  },
+  "load_seconds": 33.822,
+  "wikipedia": {
+    "joined_ingredients_rows": 192816,
+    "joined_dishes_rows": 19990,
+    "recipes_in_ingredient_join": 19989,
+    "recipes_with_ingredient_wiki": 19904,
+    "unique_ingredient_pages": 1570,
+    "recipes_with_dish_wiki": 10469,
+    "unique_dish_pages": 1378,
+    "wiki_dishes_with_main_ingredients": 5676,
+    "abstracts_loaded": 2700,
+    "indexed_recipes_with_ingredient_wiki": 19904,
+    "indexed_recipes_with_dish_wiki": 10469,
+    "indexed_recipes_with_any_wiki": 19935,
+    "indexed_recipes_without_wiki": 55,
+    "join_recipes_not_in_foodcom_input": 0
+  },
+  "build": {
+    "documents_added": 19990,
+    "index_dir": "data/lucene/enriched",
+    "index_size_bytes": 143470536,
+    "add_documents_seconds": 65.65,
+    "build_seconds_total": 83.526,
+    "force_merge": true
+  },
+  "documents_in_index": 19990,
+  "fields_in_index": 68,
+  "total_seconds": 118.396
+}

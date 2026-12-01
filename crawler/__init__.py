@@ -1,0 +1,2 @@
+"""Modular recipe crawler package."""
+

@@ -1,0 +1,42 @@
+# PyLucene services for VI2026 (Consultation 4).
+# The project directory (code + data/) is bind-mounted, so the image never contains the
+# datasets and the Lucene indexes are written to ./data/lucene on the host.
+#
+#   docker compose build
+#   docker compose run --rm lucene build-enriched
+#   docker compose run --rm lucene search "chicken AND calories:[200 TO 500]"
+#   docker compose run --rm tests
+services:
+  lucene:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vi2026-pylucene:9.12.0
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      PYTHONIOENCODING: utf-8
+      PYTHONWARNINGS: "ignore::DeprecationWarning"
+    entrypoint: ["python", "main.py", "lucene"]
+    command: ["--help"]
+
+  tests:
+    image: vi2026-pylucene:9.12.0
+    depends_on: []
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      PYTHONIOENCODING: utf-8
+      PYTHONWARNINGS: "ignore::DeprecationWarning"
+    entrypoint: ["python", "-m", "unittest"]
+    command: ["discover", "-s", "tests", "-p", "test_lucene*.py", "-v"]
+
+  shell:
+    image: vi2026-pylucene:9.12.0
+    working_dir: /app
+    volumes:
+      - ./:/app
+    entrypoint: ["bash"]
+    profiles: ["tools"]

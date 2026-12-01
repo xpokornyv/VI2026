@@ -1,0 +1,43 @@
+query_set,query,engine,results,judged_at_5,relevant_at_5,p_at_5,judged_at_10,relevant_at_10,p_at_10,missing_judgments
+standard,chicken pasta,old,10,5,4,0.8,10,8,0.8,0
+standard,chicken pasta,lucene_foodcom,10,5,5,1.0,10,9,0.9,0
+standard,chicken pasta,lucene_enriched_wiki,10,5,4,0.8,10,7,0.7,0
+standard,chicken pasta,google,10,5,4,0.8,10,9,0.9,0
+standard,chicken pasta,foodcom,10,5,5,1.0,10,10,1.0,0
+standard,chocolate cake,old,10,5,4,0.8,10,8,0.8,0
+standard,chocolate cake,lucene_foodcom,10,5,5,1.0,10,9,0.9,0
+standard,chocolate cake,lucene_enriched_wiki,10,5,5,1.0,10,9,0.9,0
+standard,chocolate cake,google,10,5,5,1.0,10,8,0.8,0
+standard,chocolate cake,foodcom,10,5,5,1.0,10,10,1.0,0
+standard,high protein breakfast,old,10,5,1,0.2,10,2,0.2,0
+standard,high protein breakfast,lucene_foodcom,10,5,0,0.0,10,1,0.1,0
+standard,high protein breakfast,lucene_enriched_wiki,10,5,1,0.2,10,1,0.1,0
+standard,high protein breakfast,google,10,5,3,0.6,10,6,0.6,0
+standard,high protein breakfast,foodcom,10,5,3,0.6,10,7,0.7,0
+standard,italian desserts,old,10,5,3,0.6,10,3,0.3,0
+standard,italian desserts,lucene_foodcom,10,5,1,0.2,10,1,0.1,0
+standard,italian desserts,lucene_enriched_wiki,10,5,0,0.0,10,1,0.1,0
+standard,italian desserts,google,10,5,2,0.4,10,3,0.3,0
+standard,italian desserts,foodcom,10,5,5,1.0,10,10,1.0,0
+standard,lasanga,old,1,1,1,0.2,1,1,0.1,0
+standard,lasanga,lucene_foodcom,1,1,1,0.2,1,1,0.1,0
+standard,lasanga,lucene_enriched_wiki,1,1,1,0.2,1,1,0.1,0
+standard,lasanga,google,10,5,4,0.8,10,7,0.7,0
+standard,lasanga,foodcom,8,5,4,0.8,8,6,0.6,0
+standard,mexican chicken,old,10,5,4,0.8,10,9,0.9,0
+standard,mexican chicken,lucene_foodcom,10,5,5,1.0,10,10,1.0,0
+standard,mexican chicken,lucene_enriched_wiki,10,5,5,1.0,10,9,0.9,0
+standard,mexican chicken,google,10,5,4,0.8,10,8,0.8,0
+standard,mexican chicken,foodcom,10,5,5,1.0,10,10,1.0,0
+standard,root vegetable soup,old,10,5,2,0.4,10,3,0.3,0
+standard,root vegetable soup,lucene_foodcom,10,5,1,0.2,10,3,0.3,0
+standard,root vegetable soup,lucene_enriched_wiki,10,5,2,0.4,10,4,0.4,0
+standard,root vegetable soup,google,10,5,5,1.0,10,9,0.9,0
+standard,root vegetable soup,foodcom,9,5,5,1.0,9,9,0.9,0
+special,breakfast,lucene_foodcom,10,5,5,1.0,10,10,1.0,0
+special,breakfast,lucene_enriched,10,5,5,1.0,10,10,1.0,0
+special,dish_wiki_course:dessert AND dish_origin:italy,lucene_enriched,10,5,5,1.0,10,10,1.0,0
+special,ingredients:chicken AND dish_wiki_cuisines:mexican,lucene_enriched,10,5,5,1.0,10,8,0.8,0
+special,lasanga~2,lucene_foodcom,10,5,5,1.0,10,10,1.0,0
+special,lasanga~2,lucene_enriched,10,5,5,1.0,10,10,1.0,0
+special,"soup AND ing_wiki_categories:""root vegetables""",lucene_enriched,10,5,3,0.6,10,5,0.5,0

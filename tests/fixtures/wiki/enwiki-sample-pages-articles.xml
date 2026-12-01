@@ -1,0 +1,1596 @@
+<mediawiki xmlns="http://www.mediawiki.org/xml/export-0.11/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mediawiki.org/xml/export-0.11/ http://www.mediawiki.org/xml/export-0.11.xsd" version="0.11" xml:lang="en">
+  <siteinfo>
+    <sitename>Wikipedia</sitename>
+    <dbname>enwiki</dbname>
+    <base>https://en.wikipedia.org/wiki/Main_Page</base>
+    <generator>MediaWiki 1.45.0</generator>
+    <case>first-letter</case>
+    <namespaces>
+      <namespace key="-2" case="first-letter">Media</namespace>
+      <namespace key="-1" case="first-letter">Special</namespace>
+      <namespace key="0" case="first-letter" />
+      <namespace key="1" case="first-letter">Talk</namespace>
+      <namespace key="4" case="first-letter">Wikipedia</namespace>
+      <namespace key="10" case="first-letter">Template</namespace>
+      <namespace key="14" case="first-letter">Category</namespace>
+    </namespaces>
+  </siteinfo>
+  <page>
+    <title>Garlic</title>
+    <ns>0</ns>
+    <id>1001</id>
+    <revision>
+      <id>900001</id>
+      <parentid>900000</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="638" xml:space="preserve">{{Short description|Species of edible plant}}
+{{Speciesbox
+| name = Garlic
+| genus = Allium
+| species = sativum
+| authority = [[Carl Linnaeus|L.]]
+}}
+{Infobox nutritional value
+| name = Garlic, raw
+| kJ = 623
+| protein = 6.36 g
+| fat = 0.5 g
+| carbs = 33.06 g
+| source_usda = 1
+}
+'''Garlic''' (''Allium sativum'') is a species of bulbous [[flowering plant]] in the genus ''[[Allium]]''.&lt;ref&gt;{{cite web |title=Allium sativum |url=https://example.org/garlic}}&lt;/ref&gt; It is widely used as a [[seasoning]].
+[[Category:Garlic]]
+[[Category:Allium]]
+[[Category:Root vegetables]]
+[[Category:Medicinal plants]]
+[[Category:Plants described in 1753]]</text>
+      <sha1>dc275cb277060b97bc762b3aa89e267</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Tomato</title>
+    <ns>0</ns>
+    <id>1002</id>
+    <revision>
+      <id>900002</id>
+      <parentid>900001</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="385" xml:space="preserve">{{Short description|Edible berry of the tomato plant}}
+{Infobox nutritional value
+| name = Tomatoes, raw
+| kJ = 74
+| protein = 0.9 g
+| fat = 0.2 g
+| carbs = 3.9 g
+| source_usda = 1
+}
+The '''tomato''' is the edible [[berry]] of the plant ''Solanum lycopersicum''.
+[[Category:Tomatoes]]
+[[Category:Fruit vegetables]]
+[[Category:Solanum]]
+[[Category:Crops originating from South America]]</text>
+      <sha1>38ee974b1beea46105da2d36f281987</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Onion</title>
+    <ns>0</ns>
+    <id>1003</id>
+    <revision>
+      <id>900003</id>
+      <parentid>900002</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="273" xml:space="preserve">{{Short description|Vegetable in the genus Allium}}
+An '''onion''' (''Allium cepa'') is a [[vegetable]] that is the most widely cultivated species of the genus ''[[Allium]]''.
+[[Category:Onions]]
+[[Category:Allium]]
+[[Category:Root vegetables]]
+[[Category:Leaf vegetables]]</text>
+      <sha1>2898eea2de8197a35afd19ac7aa4ad8</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Olive oil</title>
+    <ns>0</ns>
+    <id>1004</id>
+    <revision>
+      <id>900004</id>
+      <parentid>900003</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="212" xml:space="preserve">{{Short description|Liquid fat obtained from olives}}
+'''Olive oil''' is a liquid [[fat]] obtained by pressing whole [[olive]]s.
+[[Category:Olive oil]]
+[[Category:Cooking oils]]
+[[Category:Mediterranean cuisine]]</text>
+      <sha1>f84acf46174a8b4020e5d8a03bf7987</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Butter</title>
+    <ns>0</ns>
+    <id>1005</id>
+    <revision>
+      <id>900005</id>
+      <parentid>900004</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="399" xml:space="preserve">{{Short description|Dairy product}}
+{{Infobox food
+| name = Butter
+| image = Butter.jpg
+| type = [[Dairy product]]
+| main_ingredient = [[Milk]] or [[cream]]
+| region = Worldwide
+}}
+'''Butter''' is a [[dairy product]] made from the fat and protein components of [[churning (butter)|churned]] cream.
+[[Category:Butter]]
+[[Category:Dairy products]]
+[[Category:Cooking fats]]
+[[Category:Spreads (food)]]</text>
+      <sha1>2f785812dbba1208b05ed8e67f452c6</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Salt</title>
+    <ns>0</ns>
+    <id>1006</id>
+    <revision>
+      <id>900006</id>
+      <parentid>900005</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="178" xml:space="preserve">{{Short description|Mineral used as a food seasoning}}
+'''Salt''' is a [[mineral]] composed primarily of [[sodium chloride]].
+[[Category:Edible salt]]
+[[Category:Food additives]]</text>
+      <sha1>08e421919cf3d1c499e8796040835c4</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Sugar</title>
+    <ns>0</ns>
+    <id>1007</id>
+    <revision>
+      <id>900007</id>
+      <parentid>900006</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="213" xml:space="preserve">{{Short description|Sweet-tasting, water-soluble carbohydrates}}
+'''Sugar''' is the generic name for sweet-tasting, soluble [[carbohydrate]]s.
+[[Category:Sugar]]
+[[Category:Sweeteners]]
+[[Category:Food additives]]</text>
+      <sha1>0659c7a83b1f563a8ddc6798d1abe0e</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Egg</title>
+    <ns>0</ns>
+    <id>1008</id>
+    <revision>
+      <id>900008</id>
+      <parentid>900007</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="237" xml:space="preserve">{{Short description|Organic vessel in which an embryo develops}}
+An '''egg''' is an organic vessel grown by an animal to carry a possibly fertilized egg cell.
+[[Category:Eggs]]
+[[Category:Developmental biology]]
+[[Category:Reproduction]]</text>
+      <sha1>aa643452a83c7b98e778ddfb060d927</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Egg as food</title>
+    <ns>0</ns>
+    <id>1009</id>
+    <revision>
+      <id>900009</id>
+      <parentid>900008</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="206" xml:space="preserve">{{Short description|Eggs laid by animals and eaten by humans}}
+Humans and human ancestors have scavenged and eaten animal '''eggs''' for millions of years.
+[[Category:Eggs (food)]]
+[[Category:Staple foods]]</text>
+      <sha1>993671fa397213e1822f7356ac14817</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Chicken</title>
+    <ns>0</ns>
+    <id>1010</id>
+    <revision>
+      <id>900010</id>
+      <parentid>900009</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="256" xml:space="preserve">{{Short description|Domesticated bird}}
+The '''chicken''' (''Gallus gallus domesticus'') is a domesticated subspecies of the [[red junglefowl]].
+[[Category:Chickens]]
+[[Category:Poultry]]
+[[Category:Domesticated birds]]
+[[Category:Birds described in 1758]]</text>
+      <sha1>f2ead8f2dca6c042237543bdbda159c</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Chicken as food</title>
+    <ns>0</ns>
+    <id>1011</id>
+    <revision>
+      <id>900011</id>
+      <parentid>900010</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="184" xml:space="preserve">{{Short description|Meat of the chicken}}
+'''Chicken''' is the most common type of [[poultry]] in the world.
+[[Category:Chicken dishes]]
+[[Category:Poultry products]]
+[[Category:Meat]]</text>
+      <sha1>0ff9e9a440d427a9f58073d023ce8d4</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Milk</title>
+    <ns>0</ns>
+    <id>1012</id>
+    <revision>
+      <id>900012</id>
+      <parentid>900011</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="211" xml:space="preserve">{{Short description|White liquid produced by mammals}}
+'''Milk''' is a white liquid food produced by the [[mammary gland]]s of [[mammal]]s.
+[[Category:Milk]]
+[[Category:Dairy products]]
+[[Category:Staple foods]]</text>
+      <sha1>ae959bd6d77d46393ca653910d1941a</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Flour</title>
+    <ns>0</ns>
+    <id>1013</id>
+    <revision>
+      <id>900013</id>
+      <parentid>900012</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="131" xml:space="preserve">'''Flour''' is a powder made by grinding raw [[grain]]s, roots, beans, nuts, or seeds.
+[[Category:Flour]]
+[[Category:Staple foods]]</text>
+      <sha1>a79d3da6069af26f848925cd033df4e</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Water</title>
+    <ns>0</ns>
+    <id>1014</id>
+    <revision>
+      <id>900014</id>
+      <parentid>900013</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="215" xml:space="preserve">{{Short description|Chemical compound with formula H2O}}
+'''Water''' is an [[inorganic compound]] with the [[chemical formula]] H&lt;sub&gt;2&lt;/sub&gt;O.
+[[Category:Water]]
+[[Category:Liquids]]
+[[Category:Hydrogen compounds]]</text>
+      <sha1>c6664a2058dcb2fbfc5e05f259c2847</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Black pepper</title>
+    <ns>0</ns>
+    <id>1015</id>
+    <revision>
+      <id>900015</id>
+      <parentid>900014</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="238" xml:space="preserve">{{Short description|Flowering vine cultivated for its fruit}}
+'''Black pepper''' (''Piper nigrum'') is a [[flowering vine]] cultivated for its [[fruit]].
+[[Category:Piper (plant)]]
+[[Category:Spices]]
+[[Category:Plants described in 1753]]</text>
+      <sha1>1e749bb80978e49fd3feb4768488921</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Pepper</title>
+    <ns>0</ns>
+    <id>1016</id>
+    <revision>
+      <id>900016</id>
+      <parentid>900015</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="122" xml:space="preserve">'''Pepper''' or '''peppers''' may refer to:
+* [[Black pepper]]
+* [[Capsicum]]
+* [[Pepper (TV series)]]
+
+{{disambiguation}}</text>
+      <sha1>fbbd1450cd5f8408832fb1892a99d3a</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Apple</title>
+    <ns>0</ns>
+    <id>1017</id>
+    <revision>
+      <id>900017</id>
+      <parentid>900016</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="220" xml:space="preserve">{{Short description|Fruit that grows on a tree}}
+An '''apple''' is a round, edible [[fruit]] produced by an apple tree (''Malus domestica'').
+[[Category:Apples]]
+[[Category:Malus]]
+[[Category:Fruits originating in Asia]]</text>
+      <sha1>476b3a5cd042a2884679172284753e7</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Apple Inc.</title>
+    <ns>0</ns>
+    <id>1018</id>
+    <revision>
+      <id>900018</id>
+      <parentid>900017</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="365" xml:space="preserve">{{Short description|American technology company}}
+{{Infobox company
+| name = Apple Inc.
+| industry = [[Consumer electronics]]
+| founded = {{start date and age|1976|04|01}}
+}}
+'''Apple Inc.''' is an American multinational [[technology company]].
+[[Category:Apple Inc.]]
+[[Category:Computer companies of the United States]]
+[[Category:Companies listed on the Nasdaq]]</text>
+      <sha1>6b35af166203fb5863dfb7567bc7f31</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Apple (disambiguation)</title>
+    <ns>0</ns>
+    <id>1019</id>
+    <revision>
+      <id>900019</id>
+      <parentid>900018</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="115" xml:space="preserve">An '''apple''' is a fruit.
+
+'''Apple''' may also refer to:
+* [[Apple Inc.]]
+* [[Apple Records]]
+
+{{disambiguation}}</text>
+      <sha1>f443c9a77fbfb18936e99c37a69714a</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Parmigiano Reggiano</title>
+    <ns>0</ns>
+    <id>1020</id>
+    <revision>
+      <id>900020</id>
+      <parentid>900019</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="588" xml:space="preserve">{{Short description|Italian hard, granular cheese}}
+{{Infobox cheese
+| name = Parmigiano Reggiano
+| othernames = Parmesan
+| country = [[Italy]]
+| region = [[Emilia-Romagna]], [[Lombardy]]
+| source = [[Cattle|Cows]]
+| pasteurized = No
+| texture = Hard, granular
+| certification = [[Protected designation of origin|PDO]]&lt;ref&gt;{{cite web |url=https://example.org/pdo |title=Registro DOP}}&lt;/ref&gt;
+}}
+'''Parmigiano Reggiano''' is an Italian hard, granular [[cheese]].
+[[Category:Italian cheeses]]
+[[Category:Cow's-milk cheeses]]
+[[Category:Italian products with protected designation of origin]]</text>
+      <sha1>665e3be94e849fb5c3c33f001775a20</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Coriander</title>
+    <ns>0</ns>
+    <id>1021</id>
+    <revision>
+      <id>900021</id>
+      <parentid>900020</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="253" xml:space="preserve">{{Short description|Annual herb in the family Apiaceae}}
+'''Coriander''' (''Coriandrum sativum'') is an annual [[herb]]; its leaves are also called '''cilantro'''.
+[[Category:Apiaceae]]
+[[Category:Herbs]]
+[[Category:Spices]]
+[[Category:Leaf vegetables]]</text>
+      <sha1>ffb2736e0187a7cecbfb8d6cee79cce</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Scallion</title>
+    <ns>0</ns>
+    <id>1022</id>
+    <revision>
+      <id>900022</id>
+      <parentid>900021</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="173" xml:space="preserve">'''Scallions''' (also known as '''green onions''' and '''spring onions''') are vegetables of various ''[[Allium]]'' species.
+[[Category:Onions]]
+[[Category:Leaf vegetables]]</text>
+      <sha1>a08e7b1414e675ed89fbbd2ae29ead5</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Sodium bicarbonate</title>
+    <ns>0</ns>
+    <id>1023</id>
+    <revision>
+      <id>900023</id>
+      <parentid>900022</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="253" xml:space="preserve">{{Short description|Chemical compound}}
+'''Sodium bicarbonate''', commonly known as '''baking soda''', is a chemical compound with the formula NaHCO&lt;sub&gt;3&lt;/sub&gt;.
+[[Category:Sodium compounds]]
+[[Category:Leavening agents]]
+[[Category:E-number additives]]</text>
+      <sha1>285b1efd3dcf748077a20b3764fc618</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Corn starch</title>
+    <ns>0</ns>
+    <id>1024</id>
+    <revision>
+      <id>900024</id>
+      <parentid>900023</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="136" xml:space="preserve">'''Corn starch''' is the [[starch]] derived from [[maize|corn]] grain.
+[[Category:Edible thickening agents]]
+[[Category:Maize products]]</text>
+      <sha1>e429f69de519b18bcdde6f84ef273bb</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Cream</title>
+    <ns>0</ns>
+    <id>1025</id>
+    <revision>
+      <id>900025</id>
+      <parentid>900024</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="191" xml:space="preserve">{{Short description|Dairy product}}
+'''Cream''' is a [[dairy product]] composed of the higher-fat layer skimmed from the top of [[milk]].
+[[Category:Dairy products]]
+[[Category:Cooking fats]]</text>
+      <sha1>86c137044c0302f2024af969cb4c8d2</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Powdered sugar</title>
+    <ns>0</ns>
+    <id>1026</id>
+    <revision>
+      <id>900026</id>
+      <parentid>900025</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="158" xml:space="preserve">'''Powdered sugar''', also called '''confectioners' sugar''' or '''icing sugar''', is a finely ground [[sugar]].
+[[Category:Sugar]]
+[[Category:Confectionery]]</text>
+      <sha1>717f021d524b7001a5916f7039fc85a</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Baking powder</title>
+    <ns>0</ns>
+    <id>1027</id>
+    <revision>
+      <id>900027</id>
+      <parentid>900026</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="108" xml:space="preserve">'''Baking powder''' is a dry chemical [[leavening agent]].
+[[Category:Leavening agents]]
+[[Category:Baking]]</text>
+      <sha1>6fed151a48367ec6d595da03945bd2b</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Vanilla extract</title>
+    <ns>0</ns>
+    <id>1028</id>
+    <revision>
+      <id>900028</id>
+      <parentid>900027</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="142" xml:space="preserve">'''Vanilla extract''' is a solution made by macerating [[vanilla]] pods in ethanol and water.
+[[Category:Vanilla]]
+[[Category:Food additives]]</text>
+      <sha1>19b92e9aaeebc91dae89573e44f7028</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Vanilla</title>
+    <ns>0</ns>
+    <id>1029</id>
+    <revision>
+      <id>900029</id>
+      <parentid>900028</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="116" xml:space="preserve">'''Vanilla''' is a [[spice]] derived from orchids of the genus ''Vanilla''.
+[[Category:Vanilla]]
+[[Category:Spices]]</text>
+      <sha1>284ac9bd7280f606f8e9aed7f553884</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Cinnamon</title>
+    <ns>0</ns>
+    <id>1030</id>
+    <revision>
+      <id>900030</id>
+      <parentid>900029</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="126" xml:space="preserve">'''Cinnamon''' is a [[spice]] obtained from the inner bark of several tree species.
+[[Category:Spices]]
+[[Category:Lauraceae]]</text>
+      <sha1>28e97d0edcb0a76f95b3af51e7e62dc</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Stock (food)</title>
+    <ns>0</ns>
+    <id>1031</id>
+    <revision>
+      <id>900031</id>
+      <parentid>900030</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="287" xml:space="preserve">{{Short description|Flavored cooking liquid}}
+{{Infobox food
+| name = Stock
+| type = [[Soup]] base
+| main_ingredient = {{hlist|[[Bone]]s|[[vegetable]]s|water}}
+}}
+'''Stock''' is a savory cooking liquid that forms the basis of many dishes.
+[[Category:Soups]]
+[[Category:Food ingredients]]</text>
+      <sha1>016a94e4b58072460f5fdc693f1103d</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Stock</title>
+    <ns>0</ns>
+    <id>1032</id>
+    <revision>
+      <id>900032</id>
+      <parentid>900031</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="86" xml:space="preserve">'''Stock''' may refer to:
+* [[Stock (finance)]]
+* [[Stock (food)]]
+
+{{disambiguation}}</text>
+      <sha1>d840fc204c06ae1babd51baf7ac2b70</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Broth</title>
+    <ns>0</ns>
+    <id>1033</id>
+    <revision>
+      <id>900033</id>
+      <parentid>900032</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="117" xml:space="preserve">'''Broth''' is a savory liquid made of water in which meat, fish or vegetables have been simmered.
+[[Category:Soups]]</text>
+      <sha1>b55746e56dbbf2716a786c9bc0efa72</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Fettuccine Alfredo</title>
+    <ns>0</ns>
+    <id>1034</id>
+    <revision>
+      <id>900034</id>
+      <parentid>900033</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="621" xml:space="preserve">{{Short description|Italian pasta dish}}
+{{Infobox prepared food
+| name = Fettuccine Alfredo
+| alternate_name = {{hlist|Pasta Alfredo|Fettuccine al burro}}
+| country = [[Italy]]
+| region = [[Rome]]&lt;ref name="rome"&gt;{{cite book |title=Roman food |year=2010}}&lt;/ref&gt;
+| creator = Alfredo di Lelio
+| course = [[Primo (course)|Primo]]
+| type = [[Pasta]]
+| main_ingredient = [[Fettuccine]], [[butter]], [[Parmigiano Reggiano]]
+| served = Hot
+}}
+'''Fettuccine Alfredo''' is an Italian [[pasta]] dish of fettuccine tossed with butter and Parmesan.
+[[Category:Italian cuisine]]
+[[Category:Pasta dishes]]
+[[Category:Cuisine of Rome]]</text>
+      <sha1>303bc9418dd1313af5bbc07d807c229</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Shakshouka</title>
+    <ns>0</ns>
+    <id>1035</id>
+    <revision>
+      <id>900035</id>
+      <parentid>900034</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="475" xml:space="preserve">{{Short description|Dish of eggs poached in a sauce}}
+{{Infobox food
+| name = Shakshouka
+| alternate_name = Shakshuka
+| country = [[Tunisia]]&lt;!-- disputed --&gt;
+| region = [[Maghreb]]
+| course = Breakfast
+| main_ingredient = [[Egg as food|Eggs]], [[tomato]]es, [[chili pepper]]s, [[olive oil]]
+}}
+'''Shakshouka''' is a [[Maghrebi cuisine|Maghrebi]] dish of eggs poached in a sauce of tomatoes.
+[[Category:Egg dishes]]
+[[Category:Tunisian cuisine]]
+[[Category:Breakfast dishes]]</text>
+      <sha1>56ee5702b666313f3ced461df0914d3</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Mozzarella</title>
+    <ns>0</ns>
+    <id>1036</id>
+    <revision>
+      <id>900036</id>
+      <parentid>900035</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="242" xml:space="preserve">{{Infobox cheese
+| name = Mozzarella
+| country = [[Italy]]
+| region = [[Campania]]
+| source = [[Water buffalo]] or [[cattle]]
+}}
+'''Mozzarella''' is a semi-soft non-aged cheese.
+[[Category:Italian cheeses]]
+[[Category:Stretched-curd cheeses]]</text>
+      <sha1>0c0cbcf66b81a55da1471d7048fc44b</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Lemon</title>
+    <ns>0</ns>
+    <id>1037</id>
+    <revision>
+      <id>900037</id>
+      <parentid>900036</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="259" xml:space="preserve">{{Short description|Species of citrus tree and its fruit}}
+The '''lemon''' (''Citrus limon'') is a species of small evergreen tree.
+
+== Culinary ==
+Lemon juice is used to make lemonade.
+[[Category:Lemons]]
+[[Category:Citrus]]
+[[Category:Tropical agriculture]]</text>
+      <sha1>004a4e93a3f843646666823144cd7f8</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Brown sugar</title>
+    <ns>0</ns>
+    <id>1038</id>
+    <revision>
+      <id>900038</id>
+      <parentid>900037</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="139" xml:space="preserve">'''Brown sugar''' is a [[sucrose]] sugar product with a distinctive brown color due to molasses.
+[[Category:Sugar]]
+[[Category:Sweeteners]]</text>
+      <sha1>c8f0344267970c11da0508c9e49faf9</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Sour cream</title>
+    <ns>0</ns>
+    <id>1039</id>
+    <revision>
+      <id>900039</id>
+      <parentid>900038</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="129" xml:space="preserve">'''Sour cream''' is a [[dairy product]] obtained by fermenting regular cream.
+[[Category:Dairy products]]
+[[Category:Condiments]]</text>
+      <sha1>031b5eef329d2bc32f762607beb38df</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Cheddar cheese</title>
+    <ns>0</ns>
+    <id>1040</id>
+    <revision>
+      <id>900040</id>
+      <parentid>900039</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="307" xml:space="preserve">{{Infobox cheese
+| name = Cheddar
+| othernames = Cheddar cheese
+| country = [[England]]
+| region = [[Somerset]]
+| town = [[Cheddar, Somerset|Cheddar]]
+| source = [[Cattle|Cows]]
+}}
+'''Cheddar cheese''' is a natural cheese that is relatively hard.
+[[Category:English cheeses]]
+[[Category:Cow's-milk cheeses]]</text>
+      <sha1>5867fab282c3363633b8218a446c290</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Carrot</title>
+    <ns>0</ns>
+    <id>1041</id>
+    <revision>
+      <id>900041</id>
+      <parentid>900040</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="130" xml:space="preserve">The '''carrot''' (''Daucus carota'' subsp. ''sativus'') is a [[root vegetable]].
+[[Category:Carrots]]
+[[Category:Root vegetables]]</text>
+      <sha1>64ab0c08a97911f388dfc930afa4314</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Potato</title>
+    <ns>0</ns>
+    <id>1042</id>
+    <revision>
+      <id>900042</id>
+      <parentid>900041</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="152" xml:space="preserve">The '''potato''' is a starchy [[tuber]] of the plant ''Solanum tuberosum''.
+[[Category:Potatoes]]
+[[Category:Root vegetables]]
+[[Category:Staple foods]]</text>
+      <sha1>e7c58ccdde47d069b11de5ab61b5b95</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Honey</title>
+    <ns>0</ns>
+    <id>1043</id>
+    <revision>
+      <id>900043</id>
+      <parentid>900042</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="111" xml:space="preserve">'''Honey''' is a sweet and viscous substance made by [[honey bee]]s.
+[[Category:Honey]]
+[[Category:Sweeteners]]</text>
+      <sha1>2f9d9d78110421d947167231c5286f9</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Parsley</title>
+    <ns>0</ns>
+    <id>1044</id>
+    <revision>
+      <id>900044</id>
+      <parentid>900043</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="165" xml:space="preserve">'''Parsley''' (''Petroselinum crispum'') is a species of flowering plant widely used as a herb.
+[[Category:Herbs]]
+[[Category:Leaf vegetables]]
+[[Category:Apiaceae]]</text>
+      <sha1>8c327b9bdf00bf66bcc3bd8e5002921</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Gordon Ramsay</title>
+    <ns>0</ns>
+    <id>1045</id>
+    <revision>
+      <id>900045</id>
+      <parentid>900044</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="274" xml:space="preserve">{{Short description|British chef (born 1966)}}
+'''Gordon James Ramsay''' is a British chef and restaurateur known for food television.
+[[Category:1966 births]]
+[[Category:Living people]]
+[[Category:British television chefs]]
+[[Category:Food and drink in the United Kingdom]]</text>
+      <sha1>d4dabba06f61a9dd9f55dc0291a5888</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Kitchen</title>
+    <ns>0</ns>
+    <id>1046</id>
+    <revision>
+      <id>900046</id>
+      <parentid>900045</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="64" xml:space="preserve">A '''kitchen''' is a room used for cooking and food preparation.</text>
+      <sha1>a64b8f960774058bf90006891d5a0cb</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Parmesan</title>
+    <ns>0</ns>
+    <id>1047</id>
+    <redirect title="Parmigiano Reggiano" />
+    <revision>
+      <id>900047</id>
+      <parentid>900046</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="92" xml:space="preserve">#REDIRECT [[Parmigiano Reggiano]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>45c18e82c1e2cfc156e94ca2a9cf1e0</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Parmesan cheese</title>
+    <ns>0</ns>
+    <id>1048</id>
+    <redirect title="Parmigiano Reggiano" />
+    <revision>
+      <id>900048</id>
+      <parentid>900047</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="92" xml:space="preserve">#REDIRECT [[Parmigiano Reggiano]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>45c18e82c1e2cfc156e94ca2a9cf1e0</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Cilantro</title>
+    <ns>0</ns>
+    <id>1049</id>
+    <redirect title="Coriander" />
+    <revision>
+      <id>900049</id>
+      <parentid>900048</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="82" xml:space="preserve">#REDIRECT [[Coriander]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>f51203f62f33b66bc85d2c4b74fcb61</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Green onion</title>
+    <ns>0</ns>
+    <id>1050</id>
+    <redirect title="Scallion" />
+    <revision>
+      <id>900050</id>
+      <parentid>900049</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="81" xml:space="preserve">#REDIRECT [[Scallion]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>3800ecff865ecb26e4399a753b4cc59</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Baking soda</title>
+    <ns>0</ns>
+    <id>1051</id>
+    <redirect title="Sodium bicarbonate" />
+    <revision>
+      <id>900051</id>
+      <parentid>900050</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="91" xml:space="preserve">#REDIRECT [[Sodium bicarbonate]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>6e1c50470e64d9b76ec3b21e3e13228</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Cornstarch</title>
+    <ns>0</ns>
+    <id>1052</id>
+    <redirect title="Corn starch" />
+    <revision>
+      <id>900052</id>
+      <parentid>900051</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="84" xml:space="preserve">#REDIRECT [[Corn starch]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>c4ea3531b5523986ecc9175561338a8</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Heavy cream</title>
+    <ns>0</ns>
+    <id>1053</id>
+    <redirect title="Cream" />
+    <revision>
+      <id>900053</id>
+      <parentid>900052</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="78" xml:space="preserve">#REDIRECT [[Cream]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>401bdae60043e94187da37a6f67e1c0</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Confectioners' sugar</title>
+    <ns>0</ns>
+    <id>1054</id>
+    <redirect title="Powdered sugar" />
+    <revision>
+      <id>900054</id>
+      <parentid>900053</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="87" xml:space="preserve">#REDIRECT [[Powdered sugar]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>0c945731eb8e94bd13933758656a05a</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Tomatoes</title>
+    <ns>0</ns>
+    <id>1055</id>
+    <redirect title="Tomato" />
+    <revision>
+      <id>900055</id>
+      <parentid>900054</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="79" xml:space="preserve">#REDIRECT [[Tomato]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>36e4ccb2c39bca4256e54202b87c3c3</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Olive Oil</title>
+    <ns>0</ns>
+    <id>1056</id>
+    <redirect title="Olive oil" />
+    <revision>
+      <id>900056</id>
+      <parentid>900055</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="82" xml:space="preserve">#REDIRECT [[Olive oil]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>d64cae146739fa755355b891ad021b6</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Shakshuka</title>
+    <ns>0</ns>
+    <id>1057</id>
+    <redirect title="Shakshouka" />
+    <revision>
+      <id>900057</id>
+      <parentid>900056</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="83" xml:space="preserve">#REDIRECT [[Shakshouka]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>50ddb6814a0541f4df810f0bc544627</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Lemon juice</title>
+    <ns>0</ns>
+    <id>1058</id>
+    <redirect title="Lemon" />
+    <revision>
+      <id>900058</id>
+      <parentid>900057</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="87" xml:space="preserve">#REDIRECT [[Lemon#Culinary]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>38bdd3db0c2257abbd19f3abc6c78bb</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Cheddar</title>
+    <ns>0</ns>
+    <id>1059</id>
+    <redirect title="Cheddar cheese" />
+    <revision>
+      <id>900059</id>
+      <parentid>900058</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="87" xml:space="preserve">#REDIRECT [[Cheddar cheese]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>1710395b57e70d12329f7fa1342ebc1</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Apples</title>
+    <ns>0</ns>
+    <id>1060</id>
+    <redirect title="Apple" />
+    <revision>
+      <id>900060</id>
+      <parentid>900059</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="78" xml:space="preserve">#REDIRECT [[Apple]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>bfa45a1ba9b46fd89b8d44e6ac855fd</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Chicken stock</title>
+    <ns>0</ns>
+    <id>1061</id>
+    <redirect title="Stock (food)" />
+    <revision>
+      <id>900061</id>
+      <parentid>900060</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="85" xml:space="preserve">#REDIRECT [[Stock (food)]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>d37cd2b443c8ea7e14e35217d91e9f3</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Garlic clove</title>
+    <ns>0</ns>
+    <id>1062</id>
+    <redirect title="Garlic" />
+    <revision>
+      <id>900062</id>
+      <parentid>900061</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="79" xml:space="preserve">#REDIRECT [[Garlic]]
+
+{{Redirect category shell|
+{{R from alternative name}}
+}}</text>
+      <sha1>35026f7925b8df1686a33c76e9e051c</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Category:Vegetables</title>
+    <ns>14</ns>
+    <id>1063</id>
+    <revision>
+      <id>900063</id>
+      <parentid>900062</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="51" xml:space="preserve">Edible plant parts used as food.
+[[Category:Foods]]</text>
+      <sha1>34b83281c595da840c3a3b6f63914e3</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Template:Infobox food</title>
+    <ns>10</ns>
+    <id>1064</id>
+    <revision>
+      <id>900064</id>
+      <parentid>900063</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="74" xml:space="preserve">{{Infobox
+| title = {{{name|}}}
+}}&lt;noinclude&gt;{{documentation}}&lt;/noinclude&gt;</text>
+      <sha1>0c1d4506580fd823dc747020a045f43</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Wikipedia:WikiProject Food and drink</title>
+    <ns>4</ns>
+    <id>1065</id>
+    <revision>
+      <id>900065</id>
+      <parentid>900064</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="74" xml:space="preserve">This project covers food articles.
+[[Category:WikiProject Food and drink]]</text>
+      <sha1>ddb420aada1819e66d041da89582c27</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Talk:Garlic</title>
+    <ns>1</ns>
+    <id>1066</id>
+    <revision>
+      <id>900066</id>
+      <parentid>900065</parentid>
+      <timestamp>2026-10-01T12:00:00Z</timestamp>
+      <contributor>
+        <username>SampleEditor</username>
+        <id>42</id>
+      </contributor>
+      <comment>sample page for VI2026 tests</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text bytes="51" xml:space="preserve">== Origin ==
+Is garlic native to Central Asia? ~~~~</text>
+      <sha1>34eb66a1af8ce21039685ca4625f6f2</sha1>
+    </revision>
+  </page>
+</mediawiki>

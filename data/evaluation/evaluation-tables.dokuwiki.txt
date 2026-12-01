@@ -1,0 +1,273 @@
+====== Evaluácia vyhľadávania ======
+
+Značky: ✔ relevantný, ✘ nerelevantný (ručné hodnotenie v judgments.csv); číslo v zátvorke = skóre relevancie danej implementácie (nie je porovnateľné medzi implementáciami). Stĺpce Google a Food.com sa vypĺňajú ručne (external-results.csv).
+
+===== Dopyt: chicken pasta =====
+
+^ # ^ Starý invertovaný index ^ PyLucene Food.com ^ PyLucene obohatený (--include-wiki) ^ Google ^ Food.com ^
+| 1 | ✘ [[https://www.food.com/recipe/fettuccine-with-yellow-squash-and-parmesan-lemon-cream-sauce-531774|Fettuccine With Yellow Squash and Parmesan-Lemon Cream Sauce]] (20.54) | ✔ [[https://www.food.com/recipe/angel-chicken-pasta-62012|Angel Chicken Pasta]] (20.08) | ✔ [[https://www.food.com/recipe/chilled-oriental-chicken-pasta-salad-53326|Chilled Oriental Chicken Pasta Salad]] (22.39) | ✔ [[https://www.theburntbuttertable.com/the-best-creamy-chicken-pasta-recipe/|The Best Creamy Chicken Pasta Recipe]] | ✔ [[https://www.food.com/recipe/creamy-cajun-chicken-pasta-39087|Creamy Cajun Chicken Pasta]] |
+| 2 | ✔ [[https://www.food.com/recipe/asiago-chicken-pasta-526698|Asiago Chicken Pasta]] (20.45) | ✔ [[https://www.food.com/recipe/delicious-chicken-pasta-59030|Delicious Chicken Pasta]] (18.78) | ✔ [[https://www.food.com/recipe/angel-chicken-pasta-62012|Angel Chicken Pasta]] (21.94) | ✔ [[https://www.thekitchn.com/chicken-pasta-recipes-23107644|31 Easy Chicken Pasta Recipes for Any Night of the Week]] | ✔ [[https://www.food.com/recipe/ro-tel-chicken-spaghetti-46461|Ro-tel Chicken Spaghetti]] |
+| 3 | ✔ [[https://www.food.com/recipe/chicken-and-broccoli-with-penne-pasta-delicious-and-easy-one-po-530665|Chicken and Broccoli With Penne Pasta; Delicious and Easy One Po]] (20.14) | ✔ [[https://www.food.com/recipe/lemon-italian-chicken-pasta-56068|Lemon Italian Chicken Pasta]] (17.64) | ✔ [[https://www.food.com/recipe/delicious-chicken-pasta-59030|Delicious Chicken Pasta]] (21.31) | ✘ [[https://www.reddit.com/r/Cooking/comments/1jizvqj/chicken_pasta_dish/|Chicken Pasta Dish? : r/Cooking]] | ✔ [[https://www.food.com/recipe/chicken-spaghetti-99423|Chicken Spaghetti]] |
+| 4 | ✔ [[https://www.food.com/recipe/arugula-chicken-with-pasta-52454|Arugula & Chicken With Pasta]] (19.84) | ✔ [[https://www.food.com/recipe/chicken-and-angel-hair-pasta-68540|Chicken and Angel Hair Pasta]] (17.11) | ✔ [[https://www.food.com/recipe/greek-style-chicken-pasta-salad-78002|Greek-Style Chicken Pasta Salad]] (20.63) | ✔ [[https://www.budgetbytes.com/marry-me-chicken-pasta/|Marry Me Chicken Pasta]] | ✔ [[https://www.food.com/recipe/caesar-chicken-pasta-109536|Caesar Chicken Pasta]] |
+| 5 | ✔ [[https://www.food.com/recipe/copycat-olive-garden-parmesan-crusted-chicken-59914|Copycat Olive Garden Parmesan Crusted Chicken]] (19.51) | ✔ [[https://www.food.com/recipe/diannes-flavorful-chicken-pasta-89583|Dianne's Flavorful Chicken Pasta]] (16.89) | ✘ [[https://www.food.com/recipe/spinach-pasta-salad-76761|Spinach Pasta Salad]] (19.80) | ✔ [[https://www.themakermakes.com/blog/marry-me-chicken-pasta|Marry Me Chicken Pasta / The Maker Makes]] | ✔ [[https://www.food.com/recipe/carmelas-chicken-rigatoni-copycat-romanos-macaroni-grill-226968|Carmela's Chicken Rigatoni (Copycat Romano's Macaroni Grill)]] |
+| 6 | ✔ [[https://www.food.com/recipe/chicken-alfredo-62343|Chicken Alfredo!]] (19.51) | ✔ [[https://www.food.com/recipe/chicken-and-broccoli-pasta-recipe-533338|Chicken and Broccoli Pasta Recipe]] (16.45) | ✔ [[https://www.food.com/recipe/quick-and-easy-garden-chicken-pasta-salad-68455|Quick and Easy Garden Chicken Pasta Salad]] (19.71) | ✔ [[https://www.bbcgoodfood.com/recipes/collection/chicken-pasta-recipes|Chicken Pasta Recipes]] | ✔ [[https://www.food.com/recipe/cajun-chicken-pasta-12531|Cajun Chicken Pasta]] |
+| 7 | ✔ [[https://www.food.com/recipe/chicken-scampi-57392|Instant Potato-Breaded Chicken Scampi]] (19.43) | ✔ [[https://www.food.com/recipe/chilled-oriental-chicken-pasta-salad-53326|Chilled Oriental Chicken Pasta Salad]] (15.90) | ✔ [[https://www.food.com/recipe/lemon-italian-chicken-pasta-56068|Lemon Italian Chicken Pasta]] (19.22) | ✔ [[https://thedefineddish.com/one-pot-cajun-chicken-pasta/|One-Pot Cajun Chicken Pasta - The Defined Dish Recipes]] | ✔ [[https://www.food.com/recipe/red-lobster-cajun-chicken-pasta-11767|Red Lobster Cajun Chicken Linguine]] |
+| 8 | ✔ [[https://www.food.com/recipe/chicken-spaghetti-87100|Chicken Spaghetti]] (19.43) | ✔ [[https://www.food.com/recipe/asiago-chicken-pasta-526698|Asiago Chicken Pasta]] (15.90) | ✔ [[https://www.food.com/recipe/chicken-and-angel-hair-pasta-68540|Chicken and Angel Hair Pasta]] (18.96) | ✔ [[https://www.campbells.com/recipes/creamy-chili-chicken-pasta/|Creamy Chili Chicken Pasta - Recipes]] | ✔ [[https://www.food.com/recipe/red-lobster-cajun-chicken-pasta-183686|Red Lobster Cajun Chicken Pasta]] |
+| 9 | ✔ [[https://www.food.com/recipe/fresh-fettuccine-with-pulled-rotisserie-chicken-pesto-and-roas-62334|Fresh Fettuccine With Pulled Rotisserie Chicken, Pesto, and Roas]] (19.33) | ✔ [[https://www.food.com/recipe/farfalle-bow-tie-pasta-with-chicken-sun-dried-tomatoes-52376|Farfalle (Bow Tie) Pasta With Chicken & Sun-Dried Tomatoes]] (15.67) | ✘ [[https://www.food.com/recipe/tuna-pasta-salad-56410|Tuna & Pasta Salad]] (18.90) | ✔ [[https://natashaskitchen.com/creamy-cajun-chicken-pasta/|Creamy Cajun Chicken Pasta]] | ✔ [[https://www.food.com/recipe/chilis-copycat-cajun-chicken-pasta-410185|Chili's Copycat Cajun Chicken Pasta]] |
+| 10 | ✘ [[https://www.food.com/recipe/grandmas-chicken-noodle-soup-72713|Grandma's Chicken Noodle Soup]] (19.29) | ✘ [[https://www.food.com/recipe/smoked-salmon-pasta-71177|Smoked Salmon & Pasta]] (15.24) | ✘ [[https://www.food.com/recipe/super-easy-pesto-pasta-salad-93637|Super Easy Pesto Pasta Salad]] (18.41) | ✔ [[https://whatsinthepan.com/chicken-penne-with-bacon-and-spinach-in-creamy-tomato-sauce/|Creamy Chicken Pasta with Bacon & Spinach (30-Min ...]] | ✔ [[https://www.food.com/recipe/cheesecake-factorys-louisiana-chicken-pasta-201465|Cheesecake Factory's Louisiana Chicken Pasta]] |
+^ Nájdených ^ 4096 ^ 4093 ^ 4941 ^   ^   ^
+^ P@5 ^ 0.8 ^ 1.0 ^ 0.8 ^ 0.8 ^ 1.0 ^
+^ P@10 ^ 0.8 ^ 0.9 ^ 0.7 ^ 0.9 ^ 1.0 ^
+
+===== Dopyt: chocolate cake =====
+
+^ # ^ Starý invertovaný index ^ PyLucene Food.com ^ PyLucene obohatený (--include-wiki) ^ Google ^ Food.com ^
+| 1 | ✔ [[https://www.food.com/recipe/smores-drip-cake-534957|S'Mores Drip Cake]] (26.22) | ✔ [[https://www.food.com/recipe/chocolate-caramel-cake-57090|Chocolate Caramel Cake]] (19.84) | ✔ [[https://www.food.com/recipe/german-chocolate-cake-524409|GERMAN CHOCOLATE CAKE]] (25.92) | ✔ [[https://addapinch.com/the-best-chocolate-cake-recipe-ever/|The Best Chocolate Cake Recipe {Ever}]] | ✔ [[https://www.food.com/recipe/chocolate-chocolate-chocolate-bundt-cake-with-chocolate-glaze-27144|Chocolate! Chocolate! Chocolate! Bundt Cake With Chocolate Glaze]] |
+| 2 | ✘ [[https://www.food.com/recipe/princess-dress-cake-truffles-535677|Princess Dress Cake Truffles]] (26.20) | ✔ [[https://www.food.com/recipe/chocolate-lovers-cake-76422|Chocolate Lover's Cake]] (19.84) | ✔ [[https://www.food.com/recipe/darn-good-chocolate-cake-cake-mix-cake-87205|Darn Good Chocolate Cake ( Cake Mix Cake)]] (25.74) | ✔ [[https://sallysbakingaddiction.com/triple-chocolate-layer-cake/|Triple Chocolate Cake (Popular Recipe!)]] | ✔ [[https://www.food.com/recipe/super-moist-chocolate-cake-280351|Super Moist Chocolate Cake]] |
+| 3 | ✔ [[https://www.food.com/recipe/lisas-white-chocolate-strawberry-mousse-cake-88970|Lisa's White Chocolate Strawberry Mousse Cake]] (25.83) | ✔ [[https://www.food.com/recipe/chocolate-chocolate-chip-cake-75056|Chocolate Chocolate-Chip Cake]] (19.80) | ✔ [[https://www.food.com/recipe/copycat-chocolate-lava-cake-531700|Copycat Chocolate Lava Cake]] (24.67) | ✔ [[https://www.recipetineats.com/chocolate-cake/|Chocolate Cake]] | ✔ [[https://www.food.com/recipe/hersheys-chocolate-cake-with-frosting-113914|Hershey's Chocolate Cake With Frosting]] |
+| 4 | ✔ [[https://www.food.com/recipe/chocolate-chocolate-pudding-cake-with-chocolate-ganache-9371|Chocolate Chocolate Pudding Cake with Chocolate Ganache]] (25.76) | ✔ [[https://www.food.com/recipe/chocolate-coconut-mounds-cake-56604|Chocolate Coconut Mounds Cake]] (19.14) | ✔ [[https://www.food.com/recipe/mon-ch-ri-chocolate-cake-531523|Mon Chéri Chocolate Cake]] (24.55) | ✔ [[https://bromabakery.com/the-best-chocolate-cake/|The Best Chocolate Cake]] | ✔ [[https://www.food.com/recipe/zucchini-chocolate-cake-18693|Zucchini Chocolate Cake]] |
+| 5 | ✔ [[https://www.food.com/recipe/decadent-quintuple-chocolate-raspberry-layer-cake-536624|Decadent Quintuple Chocolate Raspberry Layer Cake]] (25.56) | ✔ [[https://www.food.com/recipe/chocolate-almond-mousse-cake-54572|Chocolate Almond Mousse Cake]] (19.03) | ✔ [[https://www.food.com/recipe/chocolate-filled-angel-food-cake-87546|Chocolate-Filled Angel Food Cake]] (23.84) | ✔ [[https://www.allrecipes.com/recipe/17981/one-bowl-chocolate-cake-iii/|One Bowl Chocolate Cake Recipe]] | ✔ [[https://www.food.com/recipe/sue-bs-chocolate-cake-31804|Sue B's Chocolate Cake]] |
+| 6 | ✔ [[https://www.food.com/recipe/darn-good-chocolate-cake-cake-mix-cake-87205|Darn Good Chocolate Cake ( Cake Mix Cake)]] (25.50) | ✔ [[https://www.food.com/recipe/chocolate-filled-angel-food-cake-87546|Chocolate-Filled Angel Food Cake]] (18.73) | ✘ [[https://www.food.com/recipe/pumpkin-white-chocolate-cake-87357|Pumpkin White Chocolate Cake]] (23.84) | ✔ [[https://preppykitchen.com/ultimate-chocolate-cake/|Best Chocolate Cake Recipe (From Scratch)]] | ✔ [[https://www.food.com/recipe/chocolate-flan-cake-48401|Chocolate Flan Cake]] |
+| 7 | ✔ [[https://www.food.com/recipe/white-chocolate-mousse-mirror-cake-534956|White Chocolate Mousse Mirror Cake]] (24.97) | ✘ [[https://www.food.com/recipe/chocolate-chip-bundt-cake-9056|Chocolate Chip Bundt Cake]] (18.28) | ✔ [[https://www.food.com/recipe/chocolate-almond-mousse-cake-54572|Chocolate Almond Mousse Cake]] (23.81) | ✘ [[https://www.reddit.com/r/CAKEWIN/comments/3mp0de/moist_chocolate_cake_best_tasting_chocolate_cake/|Moist Chocolate Cake (best tasting chocolate cake ever!)]] | ✔ [[https://www.food.com/recipe/darn-good-chocolate-cake-cake-mix-cake-87205|Darn Good Chocolate Cake ( Cake Mix Cake)]] |
+| 8 | ✔ [[https://www.food.com/recipe/triple-chocolate-mousse-cake-528751|Triple Chocolate Mousse Cake]] (24.95) | ✔ [[https://www.food.com/recipe/chocolate-earthquake-cake-8635|Chocolate Earthquake Cake]] (18.25) | ✔ [[https://www.food.com/recipe/small-flourless-rum-chocolate-cake-539065|Small Flourless Rum Chocolate Cake]] (23.45) | ✘ [[https://www.reddit.com/r/Baking/comments/1uoi3c7/chocolate_cake/|Chocolate Cake : r/Baking]] | ✔ [[https://www.food.com/recipe/chocolate-banana-cake-32082|Chocolate Banana Cake]] |
+| 9 | ✘ [[https://www.food.com/recipe/krispy-treat-drip-cake-530637|Krispy Treat Drip Cake]] (24.82) | ✔ [[https://www.food.com/recipe/junes-chocolate-bourbon-cake-536081|June's Chocolate Bourbon Cake]] (18.18) | ✔ [[https://www.food.com/recipe/chocolate-cake-with-lemon-curd-filling-534571|Chocolate Cake With Lemon Curd Filling]] (22.87) | ✔ [[https://cooking.nytimes.com/recipes/1025183-one-bowl-chocolate-cake|One-Bowl Chocolate Cake Recipe - NYT Cooking]] | ✔ [[https://www.food.com/recipe/one-bowl-gluten-free-chocolate-cake-209764|One Bowl Gluten Free Chocolate Cake]] |
+| 10 | ✔ [[https://www.food.com/recipe/chocolate-mousse-cake-67120|Chocolate Mousse Cake]] (24.74) | ✔ [[https://www.food.com/recipe/darn-good-chocolate-cake-cake-mix-cake-87205|Darn Good Chocolate Cake ( Cake Mix Cake)]] (18.09) | ✔ [[https://www.food.com/recipe/two-ingredient-chocolate-cake-523156|TWO INGREDIENT CHOCOLATE CAKE !!!]] (22.57) | ✔ [[https://natashaskitchen.com/chocolate-cake/|The Best Chocolate Cake]] | ✔ [[https://www.food.com/recipe/german-chocolate-cake-with-coconut-pecan-frosting-59346|German Chocolate Cake With Coconut Pecan Frosting]] |
+^ Nájdených ^ 2799 ^ 2798 ^ 3644 ^   ^   ^
+^ P@5 ^ 0.8 ^ 1.0 ^ 1.0 ^ 1.0 ^ 1.0 ^
+^ P@10 ^ 0.8 ^ 0.9 ^ 0.9 ^ 0.8 ^ 1.0 ^
+
+===== Dopyt: mexican chicken =====
+
+^ # ^ Starý invertovaný index ^ PyLucene Food.com ^ PyLucene obohatený (--include-wiki) ^ Google ^ Food.com ^
+| 1 | ✔ [[https://www.food.com/recipe/mccain-crispy-sweet-potato-fries-with-mexican-chicken-535225|McCain Crispy Sweet Potato Fries With Mexican Chicken]] (20.40) | ✔ [[https://www.food.com/recipe/stuffed-mexican-chicken-88154|Stuffed Mexican Chicken]] (19.83) | ✔ [[https://www.food.com/recipe/stuffed-mexican-chicken-88154|Stuffed Mexican Chicken]] (20.90) | ✘ [[https://www.reddit.com/r/Cooking/comments/1l0iky5/your_favorite_mexican_chicken_recipes/|Your favorite Mexican chicken recipes? : r/Cooking]] | ✔ [[https://www.food.com/recipe/crock-pot-creamy-mexican-chicken-aka-fiesta-chicken-299527|Crock Pot Creamy Mexican Chicken (Aka Fiesta Chicken)]] |
+| 2 | ✘ [[https://www.food.com/recipe/brazilian-chicken-and-black-beans-and-rice-67059|Brazilian Chicken and Black Beans and Rice]] (19.70) | ✔ [[https://www.food.com/recipe/mexican-chicken-53138|Mexican Chicken]] (18.77) | ✔ [[https://www.food.com/recipe/mexican-chicken-53138|Mexican Chicken]] (19.91) | ✔ [[https://www.recipetineats.com/mexican-shredded-chicken/|Mexican Shredded Chicken]] | ✔ [[https://www.food.com/recipe/grilled-mexican-lime-chicken-155699|Grilled Mexican Lime Chicken]] |
+| 3 | ✔ [[https://www.food.com/recipe/el-pollo-cinco-de-mayo-slow-cooker-mexican-chicken-538730|EL POLLO CINCO DE MAYO – SLOW COOKER MEXICAN CHICKEN]] (19.32) | ✔ [[https://www.food.com/recipe/mccain-crispy-sweet-potato-fries-with-mexican-chicken-535225|McCain Crispy Sweet Potato Fries With Mexican Chicken]] (18.22) | ✔ [[https://www.food.com/recipe/mccain-crispy-sweet-potato-fries-with-mexican-chicken-535225|McCain Crispy Sweet Potato Fries With Mexican Chicken]] (19.29) | ✔ [[https://www.holajalapeno.com/authentic-mexican-chicken-recipes/|45 Of The Best Authentic Mexican Chicken Recipes]] | ✔ [[https://www.food.com/recipe/mexican-grilled-chicken-484420|Mexican Grilled Chicken]] |
+| 4 | ✔ [[https://www.food.com/recipe/el-pollo-cinco-de-mayo-slow-cooker-mexican-chicken-538731|EL POLLO CINCO DE MAYO – SLOW COOKER MEXICAN CHICKEN]] (19.32) | ✔ [[https://www.food.com/recipe/cheesy-mexican-chicken-66560|Cheesy Mexican Chicken]] (16.79) | ✔ [[https://www.food.com/recipe/cheesy-mexican-chicken-66560|Cheesy Mexican Chicken]] (17.82) | ✔ [[https://gran.luchito.com/recipes/mexican-chicken/|Mexican Chicken recipes]] | ✔ [[https://www.food.com/recipe/make-ahead-mexican-chicken-and-potatoes-140934|Make Ahead Mexican Chicken and Potatoes.]] |
+| 5 | ✔ [[https://www.food.com/recipe/mexican-chicken-53138|Mexican Chicken]] (19.02) | ✔ [[https://www.food.com/recipe/mexican-chicken-71658|Mexican Chicken]] (16.38) | ✔ [[https://www.food.com/recipe/mexican-chicken-and-rice-91498|Mexican Chicken and Rice]] (17.52) | ✔ [[https://carlsbadcravings.com/mexican-chicken/|How to Make Mexican Shredded Chicken]] | ✔ [[https://www.food.com/recipe/mexican-chicken-paula-and-jamie-deen-210891|Mexican Chicken - Paula and Jamie Deen]] |
+| 6 | ✔ [[https://www.food.com/recipe/spicy-chicken-enchilada-dip-527348|Spicy Chicken Enchilada Dip]] (18.14) | ✔ [[https://www.food.com/recipe/mexican-king-ranch-chicken-casserole-536771|Mexican King Ranch Chicken Casserole]] (15.58) | ✔ [[https://www.food.com/recipe/mexican-chicken-71658|Mexican Chicken]] (17.42) | ✔ [[https://food52.com/recipes/75756-mexican-chicken|Mexican Chicken]] | ✔ [[https://www.food.com/recipe/crock-pot-mexican-chicken-153951|Crock Pot Mexican Chicken]] |
+| 7 | ✔ [[https://www.food.com/recipe/smoked-cheddar-quesadillas-86450|Smoked Cheddar Quesadillas]] (17.89) | ✔ [[https://www.food.com/recipe/chicken-tomato-soup-mexican-style-529720|Chicken Tomato Soup, Mexican Style]] (14.56) | ✔ [[https://www.food.com/recipe/mexican-king-ranch-chicken-casserole-536771|Mexican King Ranch Chicken Casserole]] (17.23) | ✘ [[https://thegardenersshed.proboards.com/thread/12534/mexican-oven-fried-chicken|Mexican Oven-Fried Chicken / The Gardener's Shed]] | ✔ [[https://www.food.com/recipe/low-fat-crock-pot-mexican-cheesy-chicken-with-black-beans-289739|Low Fat Crock Pot Mexican Cheesy Chicken With Black Beans]] |
+| 8 | ✔ [[https://www.food.com/recipe/stuffed-mexican-chicken-88154|Stuffed Mexican Chicken]] (17.89) | ✔ [[https://www.food.com/recipe/spicy-chicken-enchilada-dip-527348|Spicy Chicken Enchilada Dip]] (14.42) | ✘ [[https://www.food.com/recipe/red-achiote-mexican-rice-67319|Red Achiote Mexican Rice]] (16.99) | ✔ [[https://houseofyumm.com/mexican-chicken/|Easy Shredded Mexican Chicken]] | ✔ [[https://www.food.com/recipe/cheesy-mexican-chicken-66560|Cheesy Mexican Chicken]] |
+| 9 | ✔ [[https://www.food.com/recipe/arroz-con-pollo-8139|Arroz Con Pollo]] (17.88) | ✔ [[https://www.food.com/recipe/mexican-chicken-and-rice-91498|Mexican Chicken and Rice]] (14.40) | ✔ [[https://www.food.com/recipe/spicy-chicken-enchilada-dip-527348|Spicy Chicken Enchilada Dip]] (15.69) | ✔ [[https://www.seriousketo.com/community/recipes/mexican-chicken|Mexican Chicken – User Recipes]] | ✔ [[https://www.food.com/recipe/crock-pot-mexican-chicken-286567|Crock Pot Mexican Chicken]] |
+| 10 | ✔ [[https://www.food.com/recipe/estella-s-mole-poblano-chicken-532008|Estella's Mole Poblano Chicken]] (17.07) | ✔ [[https://www.food.com/recipe/mexican-chicken-lime-soup-94499|Mexican Chicken Lime Soup]] (14.24) | ✔ [[https://www.food.com/recipe/mexican-tortilla-appetizers-60900|Mexican Tortilla Appetizers]] (15.51) | ✔ [[https://thebeachhousekitchen.com/mexican-spiced-chicken-bites/|Mexican Spiced Chicken Bites]] | ✔ [[https://www.food.com/recipe/mexican-chicken-196836|Mexican Chicken]] |
+^ Nájdených ^ 3650 ^ 3647 ^ 7459 ^   ^   ^
+^ P@5 ^ 0.8 ^ 1.0 ^ 1.0 ^ 0.8 ^ 1.0 ^
+^ P@10 ^ 0.9 ^ 1.0 ^ 0.9 ^ 0.8 ^ 1.0 ^
+
+===== Dopyt: italian desserts =====
+
+^ # ^ Starý invertovaný index ^ PyLucene Food.com ^ PyLucene obohatený (--include-wiki) ^ Google ^ Food.com ^
+| 1 | ✔ [[https://www.food.com/recipe/sweet-italian-taralli-cookies-gluten-free-paleo-526855|Sweet Italian Taralli Cookies (Gluten Free & Paleo)]] (15.07) | ✘ [[https://www.food.com/recipe/italian-bread-dip-60956|Italian Bread Dip]] (12.14) | ✘ [[https://www.food.com/recipe/italian-soda-9867|Italian Soda]] (16.26) | ✘ [[https://en.wikipedia.org/wiki/List_of_Italian_desserts_and_pastries|List of Italian desserts and pastries]] | ✔ [[https://www.food.com/recipe/three-ingredient-italian-sponge-cake-39404|Three Ingredient Italian Sponge Cake]] |
+| 2 | ✔ [[https://www.food.com/recipe/cannoli-95546|Cannoli]] (13.93) | ✘ [[https://www.food.com/recipe/lemon-italian-chicken-pasta-56068|Lemon Italian Chicken Pasta]] (12.07) | ✘ [[https://www.food.com/recipe/italian-dressing-73977|Italian Dressing]] (15.03) | ✔ [[https://www.foodandwine.com/italian-dessert-recipes-12061988|21 Italian Dessert Recipes for Living La Dolce Vita]] | ✔ [[https://www.food.com/recipe/italian-anise-cookies-with-icing-and-sprinkles-214498|Italian Anise Cookies With Icing and Sprinkles]] |
+| 3 | ✔ [[https://www.food.com/recipe/italian-lemon-ice-granita-59919|Italian Lemon Ice (Granita)]] (12.33) | ✘ [[https://www.food.com/recipe/italian-meatballs-80882|Addicting Italian Meatballs]] (11.94) | ✘ [[https://www.food.com/recipe/italian-wedding-soup-528815|Italian Wedding Soup]] (14.48) | ✘ [[https://www.reddit.com/r/Infographics/comments/1c69s8f/a_regional_chart_of_italian_desserts_what_are/|A regional chart of Italian desserts. What are your favorites, ...]] | ✔ [[https://www.food.com/recipe/italian-love-cake-17588|Italian Love Cake]] |
+| 4 | ✘ [[https://www.food.com/recipe/hearty-italian-sausage-and-meatball-stew-ragu-524809|Hearty Italian Sausage and Meatball Stew #Ragu]] (11.63) | ✔ [[https://www.food.com/recipe/genuine-italian-tiramisu-530694|Genuine Italian Tiramisu]] (11.10) | ✘ [[https://www.food.com/recipe/italian-pasta-salad-72122|Zesty Italian Pasta Salad]] (14.27) | ✔ [[https://www.sugarlovespices.com/20-authentic-italian-dessert-recipes/|20+ Authentic Italian Dessert Recipes]] | ✔ [[https://www.food.com/recipe/anginetti-italian-lemon-drop-cookies-104852|Anginetti (Italian Lemon Drop Cookies)]] |
+| 5 | ✘ [[https://www.food.com/recipe/spicy-italian-stuffed-spaghetti-squash-ragu-524810|Spicy Italian Stuffed Spaghetti Squash #Ragu]] (11.63) | ✘ [[https://www.food.com/recipe/italian-style-huevos-rancheros-ragu-524628|Italian Style Huevos Rancheros #Ragu]] (10.90) | ✘ [[https://www.food.com/recipe/italian-beef-in-the-crock-pot-62180|Italian Beef in the Crock Pot]] (13.46) | ✘ [[https://www.usfoods.com/tools-tips-and-ideas/articles-and-publications/articles/5-Trending-Italian-Desserts-to-Try|Trending Italian Desserts: 5 Sweet Treats to Try Today]] | ✔ [[https://www.food.com/recipe/cake-mix-italian-cream-cake-120381|Cake Mix Italian Cream Cake]] |
+| 6 | ✘ [[https://www.food.com/recipe/borlotti-beans-with-hot-italian-sausage-534987|Borlotti Beans With Hot Italian Sausage]] (11.63) | ✘ [[https://www.food.com/recipe/italian-soda-9867|Italian Soda]] (10.88) | ✔ [[https://www.food.com/recipe/genuine-italian-tiramisu-530694|Genuine Italian Tiramisu]] (13.33) | ✘ [[https://www.facebook.com/vincenzosplate/posts/pick-your-favourite-italian-dessert-and-defend-it-like-your-life-depends-on-it-t/1708667470615421/|Pick your favourite Italian dessert and defend it like your life ...]] | ✔ [[https://www.food.com/recipe/italian-rum-cake-65363|Italian Rum Cake]] |
+| 7 | ✘ [[https://www.food.com/recipe/dutch-oven-italian-sausage-kale-lasagna-530839|Dutch Oven Italian Sausage Kale Lasagna]] (11.03) | ✘ [[https://www.food.com/recipe/borlotti-beans-with-hot-italian-sausage-534987|Borlotti Beans With Hot Italian Sausage]] (10.74) | ✘ [[https://www.food.com/recipe/portillo-s-italian-beef-copycat-535787|PORTILLO'S ITALIAN BEEF (Copycat)]] (13.08) | ✔ [[https://www.youtube.com/playlist|Best Italian Dessert Recipes on Youtube]] | ✔ [[https://www.food.com/recipe/iced-italian-cookies-22989|Iced Italian Cookies]] |
+| 8 | ✘ [[https://www.food.com/recipe/dions-magical-tuscan-style-vegetarian-vegetable-soup-531934|Dion's Magical Tuscan Style Vegetarian Vegetable Soup]] (11.03) | ✘ [[https://www.food.com/recipe/spicy-italian-stuffed-spaghetti-squash-ragu-524810|Spicy Italian Stuffed Spaghetti Squash #Ragu]] (10.74) | ✘ [[https://www.food.com/recipe/italian-meatballs-80882|Addicting Italian Meatballs]] (12.86) | ✘ [[https://lafamigliarestaurantes.com/en/blog/the-28-most-typical-italian-desserts-of-the-italian-gastronomy/|The 28 most typical Italian desserts of the Italian gastronomy]] | ✔ [[https://www.food.com/recipe/italian-cream-cake-28718|Italian Cream Cake]] |
+| 9 | ✘ [[https://www.food.com/recipe/pasta-e-fajioli-soup-italian-chili-536026|Pasta E Fajioli Soup (Italian Chili)]] (11.03) | ✘ [[https://www.food.com/recipe/italian-pasta-salad-72122|Zesty Italian Pasta Salad]] (10.63) | ✘ [[https://www.food.com/recipe/shredded-italian-beef-in-the-crockpot-535456|Shredded Italian Beef in the Crockpot]] (12.70) | ✘ [[https://www.reddit.com/r/mangiaitalia/comments/1tdbhxx/dessert_recipes_from_italy_easy_dessert_to/|easy dessert to delight your taste buds : r/mangiaitalia]] | ✔ [[https://www.food.com/recipe/italian-tri-color-cookies-rainbow-cookies-147882|Italian Tri-Color Cookies (Rainbow Cookies)]] |
+| 10 | ✘ [[https://www.food.com/recipe/lasagna-grilled-cheese-536964|Lasagna Grilled Cheese]] (11.03) | ✘ [[https://www.food.com/recipe/italian-dressing-73977|Italian Dressing]] (10.57) | ✘ [[https://www.food.com/recipe/italian-bread-dip-60956|Italian Bread Dip]] (12.34) | ✘ [[https://thereddoorsd.com/popular-italian-desserts/|Most Popular Italian Desserts You Must Try / The Red Door]] | ✔ [[https://www.food.com/recipe/soft-as-silk-italian-cream-cake-43759|Soft As Silk Italian Cream Cake]] |
+^ Nájdených ^ 1227 ^ 1226 ^ 8435 ^   ^   ^
+^ P@5 ^ 0.6 ^ 0.2 ^ 0.0 ^ 0.4 ^ 1.0 ^
+^ P@10 ^ 0.3 ^ 0.1 ^ 0.1 ^ 0.3 ^ 1.0 ^
+
+===== Dopyt: root vegetable soup =====
+
+^ # ^ Starý invertovaný index ^ PyLucene Food.com ^ PyLucene obohatený (--include-wiki) ^ Google ^ Food.com ^
+| 1 | ✘ [[https://www.food.com/recipe/candied-root-vegetables-531644|Candied Root Vegetables]] (25.69) | ✘ [[https://www.food.com/recipe/candied-root-vegetables-531644|Candied Root Vegetables]] (22.44) | ✔ [[https://www.food.com/recipe/thick-vegetable-soup-531365|Thick Vegetable Soup]] (28.87) | ✔ [[https://www.recipetineats.com/country-harvest-root-vegetable-soup/|Country harvest root vegetable soup]] | ✔ [[https://www.food.com/recipe/smoky-split-pea-and-root-vegetable-soup-341448|Smoky Split Pea and Root Vegetable Soup]] |
+| 2 | ✔ [[https://www.food.com/recipe/sinigang-soup-534562|Sinigang Soup]] (23.90) | ✘ [[https://www.food.com/recipe/root-vegetable-cobbler-52567|Root Vegetable Cobbler]] (22.33) | ✘ [[https://www.food.com/recipe/root-beer-float-66032|Root Beer Float!]] (26.59) | ✔ [[https://twokooksinthekitchen.com/root-vegetable-soup-with-barley/|Root Vegetable Soup]] | ✔ [[https://www.food.com/recipe/broccoli-chickpea-and-root-vegetable-soup-508148|Broccoli, Chickpea and Root Vegetable Soup]] |
+| 3 | ✘ [[https://www.food.com/recipe/stuffed-cabbage-526812|Amazing Stuffed Cabbage]] (20.80) | ✔ [[https://www.food.com/recipe/thick-vegetable-soup-531365|Thick Vegetable Soup]] (21.51) | ✘ [[https://www.food.com/recipe/root-beer-float-67869|Root Beer Float]] (26.46) | ✔ [[https://cooking.nytimes.com/recipes/1015087-root-vegetable-soup|Root Vegetable Soup Recipe - NYT Cooking]] | ✔ [[https://www.food.com/recipe/root-vegetable-soup-115546|Root Vegetable Soup]] |
+| 4 | ✔ [[https://www.food.com/recipe/thick-vegetable-soup-531365|Thick Vegetable Soup]] (20.76) | ✘ [[https://www.food.com/recipe/root-beer-float-cake-63566|Root Beer Float Cake]] (21.30) | ✔ [[https://www.food.com/recipe/homestyle-vegetable-soup-77772|Homestyle Vegetable Soup]] (26.42) | ✔ [[https://www.forkinthekitchen.com/root-vegetable-soup/|One-Pot Chunky Root Vegetable Soup]] | ✔ [[https://www.food.com/recipe/weight-watchers-crock-pot-beef-barley-and-root-vegetable-soup-393299|Weight Watchers Crock Pot Beef,barley and Root Vegetable Soup]] |
+| 5 | ✘ [[https://www.food.com/recipe/caribbean-shrimp-and-vegetable-soup-91229|Caribbean Shrimp and Vegetable Soup]] (20.54) | ✘ [[https://www.food.com/recipe/root-beer-float-66032|Root Beer Float!]] (21.04) | ✘ [[https://www.food.com/recipe/ramen-noodle-vegetable-soup-54251|Ramen Noodle Vegetable Soup]] (26.28) | ✔ [[https://yupitsvegan.com/root-vegetable-soup/|Hearty Root Vegetable Soup]] | ✔ [[https://www.food.com/recipe/pureed-cauliflower-and-root-vegetable-soup-202741|Pureed Cauliflower and Root Vegetable Soup]] |
+| 6 | ✘ [[https://www.food.com/recipe/fresh-lotus-root-salad-88197|Fresh Lotus Root Salad]] (19.54) | ✘ [[https://www.food.com/recipe/root-beer-float-67869|Root Beer Float]] (20.91) | ✘ [[https://www.food.com/recipe/caribbean-shrimp-and-vegetable-soup-91229|Caribbean Shrimp and Vegetable Soup]] (25.86) | ✔ [[https://diabetesfoodhub.org/recipes/roasted-root-vegetable-soup|Roasted Root Vegetable Soup]] | ✔ [[https://www.food.com/recipe/root-vegetable-soup-432514|Root Vegetable Soup]] |
+| 7 | ✘ [[https://www.food.com/recipe/zero-fat-soup-92658|Zero Fat Soup]] (19.08) | ✔ [[https://www.food.com/recipe/sinigang-soup-534562|Sinigang Soup]] (19.52) | ✘ [[https://www.food.com/recipe/quick-vegetable-soup-with-kohlrabi-533361|Quick Vegetable Soup With Kohlrabi]] (25.74) | ✔ [[https://nourishedkitchen.com/root-vegetable-soup/|Root Vegetable Soup Recipe]] | ✔ [[https://www.food.com/recipe/gingered-winter-squash-and-root-vegetable-soup-396843|Gingered Winter Squash and Root Vegetable Soup]] |
+| 8 | ✔ [[https://www.food.com/recipe/elephant-soup-534630|Elephant Soup]] (19.02) | ✘ [[https://www.food.com/recipe/homemade-root-beer-float-531767|Homemade Root Beer Float]] (19.32) | ✔ [[https://www.food.com/recipe/hamburger-vegetable-soup-79044|Hamburger Vegetable Soup]] (24.74) | ✘ [[https://www.reddit.com/r/soup/comments/1c8nlls/whats_your_favorite_root_vegetable_to_go_in_soup/|What's your favorite root vegetable to go in soup?]] | ✔ [[https://www.food.com/recipe/barley-and-root-vegetable-soup-411011|Barley and Root Vegetable Soup]] |
+| 9 | ✘ [[https://www.food.com/recipe/roasted-root-vegetables-54134|Roasted Root Vegetables]] (18.93) | ✔ [[https://www.food.com/recipe/homestyle-vegetable-soup-77772|Homestyle Vegetable Soup]] (19.30) | ✘ [[https://www.food.com/recipe/root-beer-float-cake-63566|Root Beer Float Cake]] (24.27) | ✔ [[https://www.cottercrunch.com/roasted-root-vegetable-soup/|Roasted Root Vegetable Soup]] | ✔ [[https://www.food.com/recipe/root-vegetable-soup-south-beach-diet-phase-2-438368|Root Vegetable Soup (South Beach Diet Phase 2)]] |
+| 10 | ✘ [[https://www.food.com/recipe/root-beer-float-cake-63566|Root Beer Float Cake]] (18.93) | ✘ [[https://www.food.com/recipe/ramen-noodle-vegetable-soup-54251|Ramen Noodle Vegetable Soup]] (19.25) | ✔ [[https://www.food.com/recipe/kansas-city-steak-and-vegetable-soup-89703|Kansas City Steak and Vegetable Soup]] (23.35) | ✔ [[https://www.daisybrand.com/recipes/creamy-root-vegetable-soup-445/|Creamy Root Vegetable Soup]] |   |
+^ Nájdených ^ 4283 ^ 4283 ^ 11699 ^   ^   ^
+^ P@5 ^ 0.4 ^ 0.2 ^ 0.4 ^ 1.0 ^ 1.0 ^
+^ P@10 ^ 0.3 ^ 0.3 ^ 0.4 ^ 0.9 ^ 0.9 ^
+
+===== Dopyt: high protein breakfast =====
+
+^ # ^ Starý invertovaný index ^ PyLucene Food.com ^ PyLucene obohatený (--include-wiki) ^ Google ^ Food.com ^
+| 1 | ✘ [[https://www.food.com/recipe/overnight-oats-534459|Overnight Oats]] (23.72) | ✘ [[https://www.food.com/recipe/healthy-strawberry-protein-smoothie-530906|Healthy Strawberry Protein Smoothie]] (26.54) | ✘ [[https://www.food.com/recipe/healthy-strawberry-protein-smoothie-530906|Healthy Strawberry Protein Smoothie]] (28.68) | ✔ [[https://www.bonappetit.com/gallery/high-protein-breakfasts|26 High-Protein Breakfasts for Any Day of the Week]] | ✔ [[https://www.food.com/recipe/turkey-breakfast-sausage-patties-100408|Turkey Breakfast Sausage Patties]] |
+| 2 | ✘ [[https://www.food.com/recipe/healthy-strawberry-protein-smoothie-530906|Healthy Strawberry Protein Smoothie]] (20.70) | ✘ [[https://www.food.com/recipe/fruity-high-protein-shake-58949|Fruity high Protein Shake]] (21.34) | ✘ [[https://www.food.com/recipe/peanut-butter-protein-bars-79090|Peanut Butter Protein Bars]] (24.81) | ✘ [[https://www.reddit.com/r/Cooking/comments/1mq2xo5/favorite_high_protein_breakfasts/|Favorite high protein breakfasts? : r/Cooking]] | ✔ [[https://www.food.com/recipe/low-carb-breakfast-balls-98774|Low Carb Breakfast Balls]] |
+| 3 | ✘ [[https://www.food.com/recipe/almond-banana-pancakes-533973|Almond & Banana Pancakes]] (17.60) | ✘ [[https://www.food.com/recipe/slow-cooker-breakfast-casserole-524206|Slow Cooker Breakfast Casserole]] (15.78) | ✘ [[https://www.food.com/recipe/chocolate-peanut-butter-oatmeal-protein-bars-522209|Chocolate Peanut Butter Oatmeal Protein Bars]] (22.99) | ✔ [[https://engagement.source.colostate.edu/want-to-stop-craving-snacks-and-sweets-a-high-protein-breakfast-could-help/|17 dietitian approved high-protein breakfast ideas to cut ...]] | ✘ [[https://www.food.com/recipe/hot-cocoa-mix-47977|Hot Cocoa Mix]] |
+| 4 | ✔ [[https://www.food.com/recipe/salmon-broccoli-frittata-533987|Salmon & Broccoli Frittata]] (17.37) | ✘ [[https://www.food.com/recipe/breakfast-taquitos-533171|Breakfast Taquitos]] (15.61) | ✔ [[https://www.food.com/recipe/breakfast-burritos-65528|Breakfast Burritos]] (21.38) | ✘ [[https://culinahealth.com/blog/how-to-build-a-high-protein-breakfast/|How to Build a High-Protein Breakfast]] | ✔ [[https://www.food.com/recipe/baked-cheese-omelet-137324|Baked Cheese Omelet]] |
+| 5 | ✘ [[https://www.food.com/recipe/shakshuka-burrito-with-roasted-pepper-salsa-and-tzatziki-537245|Shakshuka Burrito With Roasted Pepper Salsa and Tzatziki]] (16.53) | ✘ [[https://www.food.com/recipe/mango-lassi-chia-parfait-with-protein-by-heather-n-528779|Mango Lassi Chia Parfait With Protein, by Heather N.]] (15.54) | ✘ [[https://www.food.com/recipe/fruity-high-protein-shake-58949|Fruity high Protein Shake]] (21.34) | ✔ [[https://www.bbcgoodfood.com/recipes/collection/high-protein-breakfast-recipes|37 High-Protein Breakfasts]] | ✘ [[https://www.food.com/recipe/bacon-and-egg-sandwich-56191|Bacon and Egg Sandwich]] |
+| 6 | ✘ [[https://www.food.com/recipe/swiss-scrambled-eggs-84588|Swiss Scrambled Eggs]] (16.53) | ✔ [[https://www.food.com/recipe/breakfast-burritos-65528|Breakfast Burritos]] (15.43) | ✘ [[https://www.food.com/recipe/overnight-oats-534459|Overnight Oats]] (17.01) | ✘ [[https://www.verywellhealth.com/high-protein-breakfast-8743772|24 Delicious High-Protein Breakfast Foods]] | ✔ [[https://www.food.com/recipe/old-fashioned-english-breakfast-sausage-or-sausage-patties-104052|Old Fashioned English Breakfast Sausage (Or Sausage Patties)]] |
+| 7 | ✔ [[https://www.food.com/recipe/lower-carb-pancakes-for-one-89493|Lower Carb Pancakes for One]] (16.53) | ✘ [[https://www.food.com/recipe/its-spelt-protein-bread-522271|It's Spelt Protein Bread]] (15.31) | ✘ [[https://www.food.com/recipe/mini-crustless-quiche-df-gf-529325|Mini Crustless Quiche (DF, GF)]] (16.63) | ✔ [[https://cooking.nytimes.com/article/high-protein-breakfast-meal-prep-ideas|High-Protein, Breakfast Meal Prep Ideas - NYT Cooking]] | ✔ [[https://www.food.com/recipe/welsh-eggs-424189|Welsh Eggs]] |
+| 8 | ✘ [[https://www.food.com/recipe/mini-crustless-quiche-df-gf-529325|Mini Crustless Quiche (DF, GF)]] (15.54) | ✘ [[https://www.food.com/recipe/mini-crustless-quiche-df-gf-529325|Mini Crustless Quiche (DF, GF)]] (14.76) | ✘ [[https://www.food.com/recipe/quick-japanese-breakfast-roll-528159|Quick Japanese Breakfast Roll]] (16.33) | ✔ [[https://www.eatingwell.com/high-protein-weight-loss-breakfast-recipes-that-aren-t-eggs-12290050|18 High-Protein Breakfasts for Weight Loss That Aren't Eggs]] | ✘ [[https://www.food.com/recipe/world-famous-low-carb-bread-60594|World-Famous Low Carb Bread]] |
+| 9 | ✘ [[https://www.food.com/recipe/super-seed-granola-bar-530806|Super Seed Granola Bar]] (15.51) | ✘ [[https://www.food.com/recipe/overnight-oats-534459|Overnight Oats]] (14.67) | ✘ [[https://www.food.com/recipe/slow-cooker-breakfast-casserole-524206|Slow Cooker Breakfast Casserole]] (15.78) | ✘ [[https://www.reddit.com/r/Cooking/comments/1i9eiqd/are_there_any_really_high_protein_and_really_easy/|Are there any really high protein AND really easy to make ...]] | ✔ [[https://www.food.com/recipe/shaker-style-grilled-chicken-thighs-182414|Shaker Style Grilled Chicken Thighs]] |
+| 10 | ✘ [[https://www.food.com/recipe/sicilian-style-toasted-quinoa-54016|Sicilian-Style Toasted Quinoa]] (15.51) | ✘ [[https://www.food.com/recipe/peanut-butter-protein-bars-79090|Peanut Butter Protein Bars]] (14.41) | ✘ [[https://www.food.com/recipe/breakfast-taquitos-533171|Breakfast Taquitos]] (15.61) | ✔ [[https://getnovastrong.com/gym-news/13-easy-high-protein-breakfasts/|13 Easy High-Protein Breakfasts (Most in 5 Minutes)]] | ✔ [[https://www.food.com/recipe/cheesy-scrambled-eggs-44656|Cheesy Scrambled Eggs]] |
+^ Nájdených ^ 4532 ^ 4532 ^ 5496 ^   ^   ^
+^ P@5 ^ 0.2 ^ 0.0 ^ 0.2 ^ 0.6 ^ 0.6 ^
+^ P@10 ^ 0.2 ^ 0.1 ^ 0.1 ^ 0.6 ^ 0.7 ^
+
+===== Dopyt: lasanga =====
+
+^ # ^ Starý invertovaný index ^ PyLucene Food.com ^ PyLucene obohatený (--include-wiki) ^ Google ^ Food.com ^
+| 1 | ✔ [[https://www.food.com/recipe/vegetable-lasanga-528330|Vegetable Lasanga]] (17.29) | ✔ [[https://www.food.com/recipe/vegetable-lasanga-528330|Vegetable Lasanga]] (14.20) | ✔ [[https://www.food.com/recipe/vegetable-lasanga-528330|Vegetable Lasanga]] (14.20) | ✔ [[https://www.spendwithpennies.com/easy-homemade-lasagna/|Easy Homemade Lasagna Recipe]] | ✔ [[https://www.food.com/recipe/vegetable-lasanga-528330|Vegetable Lasanga]] |
+| 2 |   |   |   | ✔ [[https://www.allrecipes.com/recipe/23600/worlds-best-lasagna/|World's Best Lasagna Recipe (with Video)]] | ✔ [[https://www.food.com/recipe/montana-starrs-signature-lasanga-rolls-463861|Montana Starr's Signature Lasanga Rolls]] |
+| 3 |   |   |   | ✘ [[https://en.wikipedia.org/wiki/Lasagna|Lasagna]] | ✔ [[https://www.food.com/recipe/smokehouse-mesquite-lasanga-467027|Smokehouse Mesquite Lasanga]] |
+| 4 |   |   |   | ✔ [[https://www.thepioneerwoman.com/food-cooking/recipes/a11728/best-lasagna-recipe/|The Best Lasagna Recipe Ever]] | ✘ [[https://www.food.com/recipe/garlic-herb-lasanga-sauce-447446|Garlic-Herb Lasanga Sauce]] |
+| 5 |   |   |   | ✔ [[https://www.mccormick.com/blogs/recipes/lasagna-recipe|Lasagna Recipe]] | ✔ [[https://www.food.com/recipe/simply-potatoes-irish-lasanga-5fix-496147|Simply Potatoes Irish Lasanga #5FIX]] |
+| 6 |   |   |   | ✔ [[https://natashaskitchen.com/lasagna-recipe/|Easy Lasagna Recipe (with VIDEO)]] | ✔ [[https://www.food.com/recipe/roasted-butternut-squash-lasanga-491554|Roasted Butternut Squash Lasanga]] |
+| 7 |   |   |   | ✘ [[https://www.quora.com/What-is-a-good-lasagna-recipe|What is a good lasagna recipe?]] | ✔ [[https://www.food.com/recipe/mexican-lasanga-539243|Mexican Lasanga]] |
+| 8 |   |   |   | ✘ [[https://www.reddit.com/r/Old_Recipes/comments/nl4wic/lasagne/|Lasagne : r/Old_Recipes]] | ✘ [[https://www.food.com/recipe/white-sauce-for-lasanga-528325|White Sauce for Lasanga]] |
+| 9 |   |   |   | ✔ [[https://www.alisoneroman.com/recipes/a-very-good-lasagna/|A Very Good Lasagna]] |   |
+| 10 |   |   |   | ✔ [[https://www.tasteofhome.com/recipes/best-lasagna/|The Best Homemade Lasagna Recipe (+Video)]] |   |
+^ Nájdených ^ 1 ^ 1 ^ 1 ^   ^   ^
+^ P@5 ^ 0.2 ^ 0.2 ^ 0.2 ^ 0.8 ^ 0.8 ^
+^ P@10 ^ 0.1 ^ 0.1 ^ 0.1 ^ 0.7 ^ 0.6 ^
+
+===== Špecifické dopyty (Wikipedia polia, fuzzy, filtre) =====
+
+Vyhodnotené samostatne, lebo pôvodný index takúto syntax nepodporuje. Relevancia sa posudzuje voči informačnej potrebe pôvodného dopytu (stĺpec Zámer).
+
+==== ''breakfast'' + filter ''protein:[25 TO 150]'' – PyLucene obohatený ====
+
+Zámer: //high protein breakfast//, nájdených: 166
+
+^ # ^ Výsledok ^
+| 1 | ✔ [[https://www.food.com/recipe/breakfast-burritos-65528|Breakfast Burritos]] (15.43) |
+| 2 | ✔ [[https://www.food.com/recipe/breakfast-lasagna-537474|Breakfast Lasagna]] (13.19) |
+| 3 | ✔ [[https://www.food.com/recipe/pancake-breakfast-tacos-530324|Pancake Breakfast Tacos]] (11.35) |
+| 4 | ✔ [[https://www.food.com/recipe/breakfast-mac-cheese-537476|Breakfast Mac & Cheese]] (10.70) |
+| 5 | ✔ [[https://www.food.com/recipe/holiday-egg-thing-breakfast-87644|Holiday "Egg Thing" Breakfast]] (10.03) |
+| 6 | ✔ [[https://www.food.com/recipe/breakfast-strata-68404|Breakfast Strata]] (9.54) |
+| 7 | ✔ [[https://www.food.com/recipe/impossible-breakfast-pie-64110|Impossible Breakfast Pie]] (9.08) |
+| 8 | ✔ [[https://www.food.com/recipe/breakfast-sausage-casserole-67393|Breakfast Sausage Casserole]] (9.08) |
+| 9 | ✔ [[https://www.food.com/recipe/breakfast-crunchy-wrap-530325|Breakfast Crunchy Wrap]] (9.08) |
+| 10 | ✔ [[https://www.food.com/recipe/individual-breakfast-casseroles-95680|Individual Breakfast Casseroles]] (9.08) |
+^ P@5 / P@10 ^ 1.0 / 1.0 ^
+
+==== ''breakfast'' + filter ''protein:[25 TO 150]'' – PyLucene Food.com ====
+
+Zámer: //high protein breakfast//, nájdených: 166
+
+^ # ^ Výsledok ^
+| 1 | ✔ [[https://www.food.com/recipe/breakfast-burritos-65528|Breakfast Burritos]] (15.43) |
+| 2 | ✔ [[https://www.food.com/recipe/breakfast-lasagna-537474|Breakfast Lasagna]] (13.19) |
+| 3 | ✔ [[https://www.food.com/recipe/pancake-breakfast-tacos-530324|Pancake Breakfast Tacos]] (11.35) |
+| 4 | ✔ [[https://www.food.com/recipe/breakfast-mac-cheese-537476|Breakfast Mac & Cheese]] (10.70) |
+| 5 | ✔ [[https://www.food.com/recipe/holiday-egg-thing-breakfast-87644|Holiday "Egg Thing" Breakfast]] (10.03) |
+| 6 | ✔ [[https://www.food.com/recipe/breakfast-strata-68404|Breakfast Strata]] (9.54) |
+| 7 | ✔ [[https://www.food.com/recipe/impossible-breakfast-pie-64110|Impossible Breakfast Pie]] (9.08) |
+| 8 | ✔ [[https://www.food.com/recipe/breakfast-sausage-casserole-67393|Breakfast Sausage Casserole]] (9.08) |
+| 9 | ✔ [[https://www.food.com/recipe/breakfast-crunchy-wrap-530325|Breakfast Crunchy Wrap]] (9.08) |
+| 10 | ✔ [[https://www.food.com/recipe/individual-breakfast-casseroles-95680|Individual Breakfast Casseroles]] (9.08) |
+^ P@5 / P@10 ^ 1.0 / 1.0 ^
+
+==== ''lasanga~2'' – PyLucene obohatený ====
+
+Zámer: //lasanga//, nájdených: 116
+
+^ # ^ Výsledok ^
+| 1 | ✔ [[https://www.food.com/recipe/lasagna-roll-ups-9959|Lasagna Roll Ups]] (16.14) |
+| 2 | ✔ [[https://www.food.com/recipe/lasagna-82473|Lasagna]] (15.34) |
+| 3 | ✔ [[https://www.food.com/recipe/lasagna-7465|Lasagna]] (15.16) |
+| 4 | ✔ [[https://www.food.com/recipe/butternut-squash-lasagna-529757|Butternut Squash Lasagna]] (14.47) |
+| 5 | ✔ [[https://www.food.com/recipe/mediterranean-lasagna-537248|Mediterranean Lasagna]] (14.09) |
+| 6 | ✔ [[https://www.food.com/recipe/lasgna-534326|Lasgna]] (14.08) |
+| 7 | ✔ [[https://www.food.com/recipe/barilla-no-boil-lasagna-80435|Barilla No-Boil Lasagna]] (14.04) |
+| 8 | ✔ [[https://www.food.com/recipe/asparagus-lasagna-89907|Asparagus Lasagna]] (13.73) |
+| 9 | ✔ [[https://www.food.com/recipe/vegetable-lasagna-65558|Vegetable Lasagna]] (13.60) |
+| 10 | ✔ [[https://www.food.com/recipe/breakfast-lasagna-537474|Breakfast Lasagna]] (13.46) |
+^ P@5 / P@10 ^ 1.0 / 1.0 ^
+
+==== ''lasanga~2'' – PyLucene Food.com ====
+
+Zámer: //lasanga//, nájdených: 116
+
+^ # ^ Výsledok ^
+| 1 | ✔ [[https://www.food.com/recipe/lasagna-roll-ups-9959|Lasagna Roll Ups]] (16.14) |
+| 2 | ✔ [[https://www.food.com/recipe/lasagna-82473|Lasagna]] (15.34) |
+| 3 | ✔ [[https://www.food.com/recipe/lasagna-7465|Lasagna]] (15.16) |
+| 4 | ✔ [[https://www.food.com/recipe/butternut-squash-lasagna-529757|Butternut Squash Lasagna]] (14.47) |
+| 5 | ✔ [[https://www.food.com/recipe/mediterranean-lasagna-537248|Mediterranean Lasagna]] (14.09) |
+| 6 | ✔ [[https://www.food.com/recipe/lasgna-534326|Lasgna]] (14.08) |
+| 7 | ✔ [[https://www.food.com/recipe/barilla-no-boil-lasagna-80435|Barilla No-Boil Lasagna]] (14.04) |
+| 8 | ✔ [[https://www.food.com/recipe/asparagus-lasagna-89907|Asparagus Lasagna]] (13.73) |
+| 9 | ✔ [[https://www.food.com/recipe/vegetable-lasagna-65558|Vegetable Lasagna]] (13.60) |
+| 10 | ✔ [[https://www.food.com/recipe/breakfast-lasagna-537474|Breakfast Lasagna]] (13.46) |
+^ P@5 / P@10 ^ 1.0 / 1.0 ^
+
+==== ''dish_wiki_course:dessert AND dish_origin:italy'' – PyLucene obohatený ====
+
+Zámer: //italian desserts//, nájdených: 28
+
+^ # ^ Výsledok ^
+| 1 | ✔ [[https://www.food.com/recipe/rainbow-swirl-semifreddo-530893|Rainbow Swirl Semifreddo]] (2.10) |
+| 2 | ✔ [[https://www.food.com/recipe/lemon-gelato-for-ice-cream-machine-63966|Lemon Gelato (for ice cream machine)]] (2.10) |
+| 3 | ✔ [[https://www.food.com/recipe/strawberry-gelato-534561|Strawberry Gelato]] (2.10) |
+| 4 | ✔ [[https://www.food.com/recipe/sinfully-rich-almost-flourless-chocolate-cake-90682|Sinfully Rich Almost Flourless Chocolate Cake]] (2.10) |
+| 5 | ✔ [[https://www.food.com/recipe/flourless-chocolate-cake-8450|Flourless Chocolate Cake]] (2.10) |
+| 6 | ✔ [[https://www.food.com/recipe/apple-crostata-ina-garten-77051|Apple Crostata (Ina Garten)]] (2.10) |
+| 7 | ✔ [[https://www.food.com/recipe/toasted-almond-semifreddo-528634|Toasted Almond Semifreddo]] (2.10) |
+| 8 | ✔ [[https://www.food.com/recipe/cherry-crostata-67661|Cherry Crostata]] (2.10) |
+| 9 | ✔ [[https://www.food.com/recipe/horchata-granita-with-kiwi-mango-and-pineapple-535649|Horchata Granita With Kiwi, Mango and Pineapple]] (1.88) |
+| 10 | ✔ [[https://www.food.com/recipe/raspberry-champagne-granita-52987|Raspberry-champagne Granita]] (1.88) |
+^ P@5 / P@10 ^ 1.0 / 1.0 ^
+
+==== ''ingredients:chicken AND dish_wiki_cuisines:mexican'' – PyLucene obohatený ====
+
+Zámer: //mexican chicken//, nájdených: 51
+
+^ # ^ Výsledok ^
+| 1 | ✔ [[https://www.food.com/recipe/chilaquiles-with-chicken-67921|Chilaquiles with Chicken]] (3.51) |
+| 2 | ✔ [[https://www.food.com/recipe/spicy-sesame-chicken-fajitas-92972|Spicy Sesame Chicken Fajitas]] (3.30) |
+| 3 | ✔ [[https://www.food.com/recipe/spicy-chimi-chicken-burrito-522675|Spicy Chimi Chicken Burrito]] (3.10) |
+| 4 | ✔ [[https://www.food.com/recipe/chicken-quesadillas-57124|Chicken Quesadillas]] (3.05) |
+| 5 | ✔ [[https://www.food.com/recipe/chicken-flautas-81262|Chicken Flautas]] (3.05) |
+| 6 | ✔ [[https://www.food.com/recipe/chicken-flautas-82359|Chicken Flautas]] (3.04) |
+| 7 | ✔ [[https://www.food.com/recipe/slow-cooker-chicken-burrito-bowls-530158|Slow-Cooker Chicken Burrito Bowls]] (3.03) |
+| 8 | ✔ [[https://www.food.com/recipe/chicken-chalupas-72231|Chicken Chalupas]] (2.97) |
+| 9 | ✘ [[https://www.food.com/recipe/grilled-chicken-caesar-salad-94782|Grilled Chicken Caesar Salad]] (2.96) |
+| 10 | ✘ [[https://www.food.com/recipe/pork-cheddar-torta-91504|Pork & Cheddar Torta]] (2.95) |
+^ P@5 / P@10 ^ 1.0 / 0.8 ^
+
+==== ''soup AND ing_wiki_categories:"root vegetables"'' – PyLucene obohatený ====
+
+Zámer: //root vegetable soup//, nájdených: 1042
+
+^ # ^ Výsledok ^
+| 1 | ✔ [[https://www.food.com/recipe/sinigang-soup-534562|Sinigang Soup]] (11.70) |
+| 2 | ✔ [[https://www.food.com/recipe/kielbasa-soup-53767|Kielbasa Soup]] (11.43) |
+| 3 | ✘ [[https://www.food.com/recipe/spicy-pork-soup-80598|Spicy Pork Soup]] (10.92) |
+| 4 | ✔ [[https://www.food.com/recipe/lamb-shank-soup-68951|Lamb Shank Soup]] (10.60) |
+| 5 | ✘ [[https://www.food.com/recipe/crock-pot-chicken-with-mushroom-soup-98305|Crock Pot Chicken With Mushroom Soup]] (10.38) |
+| 6 | ✔ [[https://www.food.com/recipe/german-potato-cheese-soup-558|German Potato-Cheese Soup]] (10.23) |
+| 7 | ✘ [[https://www.food.com/recipe/chicken-tortilla-soup-52528|Light Chicken Tortilla Soup]] (10.20) |
+| 8 | ✘ [[https://www.food.com/recipe/easy-hungarian-soup-90377|Easy Hungarian Soup]] (10.17) |
+| 9 | ✔ [[https://www.food.com/recipe/kansas-city-steak-and-vegetable-soup-89703|Kansas City Steak and Vegetable Soup]] (10.10) |
+| 10 | ✘ [[https://www.food.com/recipe/flavorful-chicken-enchilada-soup-68386|Flavorful Chicken Enchilada Soup]] (10.05) |
+^ P@5 / P@10 ^ 0.6 / 0.5 ^
+
+===== Precision@5 a Precision@10 =====
+
+Prázdna hodnota = niektorý z výsledkov ešte nie je ručne ohodnotený. Ak systém vráti menej ako k výsledkov, chýbajúce pozície sa počítajú ako nerelevantné.
+
+^ Dopyt ^ Starý invertovaný index P@5 / P@10 ^ PyLucene Food.com P@5 / P@10 ^ PyLucene obohatený (--include-wiki) P@5 / P@10 ^ Google P@5 / P@10 ^ Food.com P@5 / P@10 ^
+| chicken pasta | 0.8 / 0.8 | 1.0 / 0.9 | 0.8 / 0.7 | 0.8 / 0.9 | 1.0 / 1.0 |
+| chocolate cake | 0.8 / 0.8 | 1.0 / 0.9 | 1.0 / 0.9 | 1.0 / 0.8 | 1.0 / 1.0 |
+| mexican chicken | 0.8 / 0.9 | 1.0 / 1.0 | 1.0 / 0.9 | 0.8 / 0.8 | 1.0 / 1.0 |
+| italian desserts | 0.6 / 0.3 | 0.2 / 0.1 | 0.0 / 0.1 | 0.4 / 0.3 | 1.0 / 1.0 |
+| root vegetable soup | 0.4 / 0.3 | 0.2 / 0.3 | 0.4 / 0.4 | 1.0 / 0.9 | 1.0 / 0.9 |
+| high protein breakfast | 0.2 / 0.2 | 0.0 / 0.1 | 0.2 / 0.1 | 0.6 / 0.6 | 0.6 / 0.7 |
+| lasanga | 0.2 / 0.1 | 0.2 / 0.1 | 0.2 / 0.1 | 0.8 / 0.7 | 0.8 / 0.6 |
+^ Priemer ^ 0.54 / 0.49 ^ 0.51 / 0.49 ^ 0.51 / 0.46 ^ 0.77 / 0.71 ^ 0.91 / 0.89 ^
+
+===== Čas vykonania dopytov =====
+
+Priemer z opakovaní po zahrievacích behoch, v jednom procese (JVM a indexy už načítané).
+
+^ Dopyt ^ Starý invertovaný index [ms] ^ PyLucene Food.com [ms] ^ PyLucene obohatený (--include-wiki) [ms] ^
+| chicken pasta | 19.2155 | 5.7881 | 5.3208 |
+| chocolate cake | 9.8331 | 2.9825 | 3.8777 |
+| mexican chicken | 11.0742 | 2.6409 | 3.089 |
+| italian desserts | 4.6499 | 1.0391 | 2.0308 |
+| root vegetable soup | 17.5417 | 2.0191 | 2.8376 |
+| high protein breakfast | 17.084 | 1.5129 | 1.9075 |
+| lasanga | 0.0047 | 0.1002 | 0.3712 |
+^ Priemer ^ 11.34 ^ 2.30 ^ 2.78 ^

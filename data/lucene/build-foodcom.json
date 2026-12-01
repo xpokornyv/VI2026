@@ -1,0 +1,30 @@
+{
+  "variant": "foodcom",
+  "lucene_version": "9.12.0",
+  "jvm_init_seconds": 0.698,
+  "recipes": {
+    "source": "data/recipes-live.tsv",
+    "rows_read": 19990,
+    "invalid_rows": 0,
+    "duplicate_rows": 0,
+    "recipes": 19990,
+    "missing_numeric": {
+      "cook_time_minutes": 2634,
+      "rating": 4711,
+      "review_count": 4711
+    },
+    "invalid_numeric": {}
+  },
+  "load_seconds": 4.963,
+  "build": {
+    "documents_added": 19990,
+    "index_dir": "data/lucene/foodcom",
+    "index_size_bytes": 30754814,
+    "add_documents_seconds": 14.279,
+    "build_seconds_total": 19.087,
+    "force_merge": true
+  },
+  "documents_in_index": 19990,
+  "fields_in_index": 26,
+  "total_seconds": 24.956
+}

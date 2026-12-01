@@ -1,0 +1,325 @@
+====== Odovzdanie druhej časti projektu ======
+
+V prvej časti projektu sme vytvorili crawler, ktorý z Food.com získal 19 990 receptov, a vlastný invertovaný index. V druhej časti sme spracovanie rozšírili o Apache Spark, recepty prepojili s anglickou Wikipédiou, vytvorili nový index pomocou PyLucene a výsledky porovnali s pôvodným indexom, Google a vyhľadávaním na Food.com.
+
+<code>
+crawler (1. časť)        -> data/recipes-live.tsv (19 990 receptov), 7,5 GB HTML
+spark foodcom            -> recipes.parquet, recipe_ingredients.parquet (192 816 ingrediencií)
+spark wiki (dump 27 GB)  -> wiki_pages.parquet -> wiki_articles.parquet (32 885 potravinových článkov)
+spark join               -> joined_ingredients.parquet (ingrediencia -> Wikipedia článok)
+spark dish-join          -> joined_dishes.parquet (recept -> Wikipedia článok o jedle)
+lucene build-enriched    -> data/lucene/enriched (19 990 dokumentov)
+</code>
+
+===== Architektúra distribuovaného spracovania (Apache Spark) =====
+
+Pôvodné sekvenčné spracovanie Food.com dát sme rozšírili o samostatnú pipeline v PySpark 3.5.9 (modul ''spark_pipeline''). Recepty sa už nespracúvajú v jednom Python procese, ale načítajú sa do Spark DataFrame a spracúvajú sa paralelne. Pôvodný crawler aj REGEX extraktor zostali nezmenené, Spark ich iba volá.
+
+Pipeline podporuje dva vstupné formáty Food.com dát:
+
+  * **TSV** - štruktúrované recepty získané v prvom odovzdaní,
+  * **HTML** - pôvodné stiahnuté stránky (7,5 GB), ktoré každá Spark úloha spracuje pomocou existujúceho REGEX extraktora.
+
+Spark recepty pretypuje (časy a počty na celé čísla, výživové hodnoty na desatinné čísla), overí povinné polia, odstráni duplicity, vyčistí HTML entity a vytvorí samostatný dataset ingrediencií. Oba vstupy dali rovnakých 19 990 receptov a počty slov po tokenizácii sa zhodujú s indexerom z prvého odovzdania.
+
+Hlavným dôvodom prechodu na Spark je veľkosť Wikipedia dumpu. Spracovanie 27 GB v jednom Python procese by trvalo veľmi dlho. Pipeline beží v lokálnom režime s najviac 8 súbežnými úlohami. Pri JOINoch sa menšia tabuľka mapovaní rozošle všetkým úlohám (broadcast join), takže veľká tabuľka ingrediencií sa nepresúva. Výsledok každého kroku sa ukladá vo formáte Parquet, ďalšie kroky ho iba načítajú a pôvodné dáta netreba spracovať znova.
+
+^ Ukazovateľ ^ Hodnota ^
+| Spracované recepty | 19 990 |
+| Veľkosť HTML dát | 7,5 GB |
+| Výskyty ingrediencií | 192 816 |
+| Unikátne normalizované ingrediencie | 11 780 |
+| Neplatné alebo duplicitné recepty | 0 |
+
+===== Spracovanie Wikipedia Dumpu =====
+
+Ako zdroj sme použili kompletný anglický dump ''enwiki-latest-pages-articles-multistream.xml.bz2'' (27,02 GB). Dump sa skladá z 259 952 samostatne komprimovaných blokov. Pipeline najprv nájde ich pozície v súbore a potom ho rozdelí na 2 600 Spark úloh. Každá úloha dekomprimuje iba svoje bloky a stránky parsuje samostatne. Ponechávajú sa iba stránky z hlavného menného priestoru (články a redirecty).
+
+Z wikitextu pomocou regulárnych výrazov získavame:
+
+  * názvy článkov a presmerovania (redirecty),
+  * kategórie článkov (''[[Category:Root vegetables]]''),
+  * typy infoboxov a ich polia (krajina a región pôvodu, typ, hlavné ingrediencie, alternatívne názvy),
+  * krátke opisy článkov (''{{Short description|...}}''),
+  * sekcie History/Origin pri článkoch o jedlách.
+
+Pri čistení odstraňujeme komentáre, referencie, vnorené šablóny a formátovanie odkazov (''[[cieľ|text]]'' -> ''text''). Polia infoboxu sa extrahujú iba pri potravinových článkoch, pretože infoboxy často obsahujú vnorené šablóny, ktoré jeden regulárny výraz spoľahlivo neohraničí.
+
+Na základe extrahovaných atribútov identifikujeme potravinové články (potravinový infobox, potravinové kategórie alebo krátky opis) a vylučujeme osoby, diela, firmy, značky a rozlišovacie stránky. Z potravinových článkov samostatne vyberáme články o konkrétnych jedlách. Výsledok prechodu dumpom sa ukladá, takže zmeny pravidiel klasifikácie sa dali prepočítať za niekoľko minút bez opätovného čítania 27 GB.
+
+^ Ukazovateľ ^ Hodnota ^
+| Veľkosť Wikipedia dumpu | 27,02 GB |
+| Spracované Wikipedia stránky | 25 991 252 |
+| Počet redirectov | 12 097 295 |
+| Identifikované potravinové články | 32 885 |
+| Z toho články klasifikované ako jedlá | 10 368 |
+| Chyby parsovania | 0 |
+| Čas prechodu dumpom | 1 h 39 min |
+
+===== Integrácia dát (The Join) =====
+
+==== Odôvodnenie ====
+
+Food.com obsahuje postup prípravy, ingrediencie a výživové hodnoty, ale neobsahuje štruktúrované informácie o jedlách a surovinách. Wikipédia dopĺňa kategórie surovín, pôvod jedla, kuchyňu, chod, históriu a kultúrny kontext. Vďaka prepojeniu je možné hľadať napríklad talianske dezerty alebo polievky s koreňovou zeleninou, hoci to recept sám neuvádza. Preto robíme dva JOINy: ingrediencia -> článok a recept -> článok o jedle. Oba sú ''left join'', takže zostanú všetky recepty aj ingrediencie a pri chýbajúcom prepojení zostanú nové polia prázdne.
+
+==== JOIN ingrediencií s Wikipédiou ====
+
+Pred prepojením ingrediencie normalizujeme. Odstraňujeme množstvá, jednotky a nepodstatné slová, aby sme získali názov samotnej suroviny.
+
+^ Pôvodná ingrediencia ^ Normalizovaný názov ^
+| 2 cloves garlic | garlic |
+| fresh tomatoes | tomato |
+| grated parmesan cheese | parmesan cheese |
+
+Normalizovaný názov hľadáme v tomto poradí: presná zhoda s názvom článku, Wikipedia redirect, normalizovaný názov, slovník synonym a zjednodušený názov bez úvodného prívlastku (''ground cinnamon'' -> ''cinnamon''). Prívlastky sa odstraňujú iba z vopred daného zoznamu, aby nevznikli chybné prepojenia ako ''peanut butter'' -> Butter. Nejednoznačné názvy, ktoré vedú na viac článkov, sa nepoužijú. K ingrediencii potom priradíme informácie z Wikipédie:
+
+^ Ingrediencia ^ Typ zhody ^ Článok ^ Z Wikipédie ^
+| 40 g parsnips, cubed | presná zhoda | Parsnip | kategória Root vegetables |
+| 1 teaspoon ground cumin | redirect | Cumin | kategória Spices |
+| 1 tablespoon fresh cilantro | synonymum | Coriander | kategórie Herbs, Indian spices |
+
+==== JOIN receptov s Wikipedia článkami o jedlách ====
+
+Druhý JOIN prepája samotné recepty s článkami o jedlách. Z názvu receptu odstránime reklamné slová na začiatku (best, easy, homemade…) a hľadáme koncovú časť názvu, ktorá zodpovedá názvu článku, redirectu alebo alternatívnemu názvu. Hľadá sa v celom názve, v časti pred „with“ a v texte v zátvorke.
+
+^ Food.com recept ^ Wikipedia článok ^ Z Wikipédie ^
+| Genuine Italian Tiramisu | Tiramisu | pôvod Italy, kuchyňa Veneto, chod Dessert |
+| Chilaquiles with Chicken | Chilaquiles | pôvod Central and Northern Mexico, kuchyňa Mexican |
+| Turkey Shepherd's Pie | Shepherd's pie | |
+| Kartoffelpfannkuchen (Potato Pancakes) | Potato pancake | prepojené cez text v zátvorke |
+
+Prepojenia rozlišujeme na konkrétne jedlá (//specific//) a všeobecné typy jedál (//generic//, napr. Salad, Cake, Soup). Na obmedzenie nesprávnych prepojení platia prísnejšie pravidlá pre nejednoznačné názvy a jednoslovné zhody a redirect nesmie zmeniť typ jedla (''pizza sauce'' sa neprepojí s článkom Pizza). Ručná kontrola náhodných vzoriek 100 prepojení ukázala 95 % správnych prepojení ingrediencií a približne 96 % správnych prepojení na konkrétne jedlá.
+
+==== Štatistika prepojenia ====
+
+^ Ukazovateľ ^ Hodnota ^
+| Prepojené výskyty ingrediencií | 161 629 zo 192 816 (83,83 %) |
+| Prepojené unikátne ingrediencie | 3 174 |
+| Recepty s aspoň jednou prepojenou ingredienciou | 19 904 (99,57 %) |
+| Recepty prepojené s článkom o jedle | 10 469 (52,37 %) |
+| Z toho konkrétne / všeobecné jedlá | 7 769 / 2 700 |
+| Recepty obohatené o Wikipedia dáta (aspoň jeden JOIN) | 19 935 (99,72 %) |
+| Unikátne články pripojené k ingredienciám | 1 570 |
+| Unikátne články pripojené k jedlám | 1 378 |
+| Články spoločné pre oba JOINy | 248 |
+| **Unikátne pripojené Wikipedia stránky spolu** | **2 700** |
+
+Počet unikátnych stránok je počet rôznych Wikipedia page ID, ktoré sa použili aspoň raz v niektorom z JOINov. Spoločných 248 článkov sú jedlá, ktoré sa v iných receptoch používajú ako ingrediencia (napr. Apple pie, Banana bread, Barbecue sauce).
+
+==== Indexované atribúty z Wikipédie ====
+
+Z Wikipédie indexujeme 19 hlavných atribútov: 8 pri ingredienciách a 11 pri jedlách.
+
+^ Atribúty ^ Prečo sú pre projekt zaujímavé ^
+| ''ingredient_normalized'' | vyhľadávanie podľa normalizovaného názvu suroviny |
+| ''ing_wiki_categories'', ''ing_wiki_food_type'' | vyhľadávanie podľa skupiny surovín (Root vegetables, Spices), ktorú Food.com neuvádza |
+| ''ing_wiki_short_description'', ''ing_wiki_abstract'' | rozšírenie fulltextového vyhľadávania o obsah článkov |
+| ''ing_wiki_alternate_names'' | iné názvy suroviny (cilantro / coriander) |
+| ''ing_wiki_origin_country'', ''ing_wiki_origin_region'' | pôvod suroviny |
+| ''dish_wiki_short_description'', ''dish_wiki_abstract'' | rozšírenie fulltextového vyhľadávania o opis jedla |
+| ''dish_wiki_origin_country'', ''dish_wiki_origin_region'' | pôvod jedla, napr. talianske jedlá |
+| ''dish_wiki_cuisines'' | národná a regionálna kuchyňa |
+| ''dish_wiki_food_type'', ''dish_wiki_course'' | typ jedla a chod (dezert, raňajky, hlavné jedlo) |
+| ''dish_wiki_alternate_names'' | iné názvy jedla |
+| ''dish_wiki_categories'', ''dish_wiki_cultural_categories'', ''dish_wiki_history'' | kultúrny a historický kontext (vianočné jedlá, stredovek) |
+
+===== Indexovanie (PyLucene) =====
+
+==== Návrh schémy indexu ====
+
+Nový index je vytvorený pomocou Apache PyLucene 9.12.0. Beží v Docker kontajneri s Python 3.11 a OpenJDK 17 ako samostatný modul ''lucene_index''. Každý dokument reprezentuje jeden recept a jeho kľúčom je ''recipe_id''. Údaje oboch JOINov sa pred indexovaním zoskupia podľa receptu, takže každý recept má aj pri viacerých prepojených ingredienciách práve jeden dokument. Index sa uloží na disk v jednom segmente a dá sa opakovane používať bez nového indexovania.
+
+Vytvárame dve varianty indexu:
+
+  * **Food.com index** (26 polí) - pôvodné dáta z crawlera,
+  * **Obohatený index** (68 polí) - Food.com dáta rozšírené o výsledky oboch JOINov. Toto je naše finálne riešenie.
+
+Relevancia sa počíta algoritmom **BM25** (k1 = 1,2, b = 0,75). Dopyt bez uvedenia poľa prehľadáva polia s týmito váhami:
+
+^ Pole ^ Váha ^
+| Názov receptu | 2,0 |
+| Ingrediencie | 1,5 |
+| Popis, kategória, postup | 1,0 |
+| Wikipedia polia (s prepínačom ''--include-wiki'') | 0,3 - 1,0 |
+
+Wikipedia polia majú nižšie váhy, aby obohatenie výsledky dopĺňalo a neprebilo samotný recept.
+
+^ Skupina ^ Hlavné atribúty ^ Polia v indexe ^
+| Food.com | 21 | 26 |
+| Wikipedia - ingrediencie | 8 | 18 |
+| Wikipedia - jedlá | 11 | 20 |
+| Odvodené polia | - | 4 |
+| **Spolu** | **40** | **68** |
+
+Rozdiel medzi hlavnými atribútmi a poľami v indexe tvoria pomocné polia: presné kópie hodnôt na filtrovanie, názvy a identifikátory prepojených článkov, kvalita prepojenia, počty prepojení a polia určené iba na zobrazenie.
+
+==== Polia a ich typy ====
+
+^ Lucene typ ^ Prečo ^
+| TextField | analyzovaný text s pozíciami slov: BM25, frázy, fuzzy dopyty |
+| StringField | celá hodnota ako jeden výraz (malými písmenami): presné filtre, kľúč dokumentu |
+| IntPoint / DoublePoint + DocValues + StoredField | číselný rozsah (Point), triedenie (DocValues), výpis (StoredField) |
+| StoredField | hodnota sa iba zobrazuje vo výsledku |
+
+^ Polia ^ Typ ^ Uložené ^ Účel ^
+| ''recipe_id'' | StringField | áno | kľúč dokumentu |
+| ''name'', ''description'', ''category'', ''author'', ''keywords'', ''ingredients'', ''instructions'' | TextField | áno | fulltextové vyhľadávanie v recepte |
+| ''date_published'', ''category_exact'', ''keyword_exact'' | StringField | áno | presné filtre |
+| ''prep_time_minutes'', ''cook_time_minutes'', ''total_time_minutes'', ''servings'', ''review_count'' | IntPoint | áno | rozsah a triedenie podľa času, porcií a popularity |
+| ''calories'', ''protein'', ''fat'', ''carbohydrates'', ''sugar'', ''fiber'', ''rating'' | DoublePoint | áno | rozsah a triedenie podľa výživy a hodnotenia |
+| ''missing_numeric'' | StringField | áno | recepty s chýbajúcou číselnou hodnotou |
+| ''source_url'', ''servings_text'' | StoredField | áno | iba výpis |
+| ''ingredient_normalized'', ''ing_wiki_categories'', ''ing_wiki_food_type'', ''ing_wiki_short_description'', ''ing_wiki_alternate_names'', ''ing_wiki_origin_country'', ''ing_wiki_origin_region'' | TextField | áno | hlavné atribúty ingrediencií |
+| ''ing_wiki_abstract'' | TextField | nie | úvodný odsek článkov ingrediencií |
+| ''ing_wiki_title'', ''ing_wiki_infobox_type'' | TextField | áno | názov článku a typ infoboxu |
+| ''ing_wiki_page_id'', ''ing_wiki_title_exact'', ''ing_wiki_match_type'' | StringField | áno | presný filter na článok, kvalita prepojenia |
+| ''ingredient_count'', ''ing_wiki_links'', ''ing_wiki_pages'', ''ing_wiki_coverage'' | IntPoint / DoublePoint | áno | počet a podiel prepojených ingrediencií |
+| ''ing_wiki_json'' | StoredField | áno | výpis prepojení ingrediencia - článok |
+| ''dish_wiki_short_description'', ''dish_wiki_abstract'', ''dish_wiki_origin_country'', ''dish_wiki_origin_region'', ''dish_wiki_cuisines'', ''dish_wiki_food_type'', ''dish_wiki_course'', ''dish_wiki_alternate_names'', ''dish_wiki_categories'', ''dish_wiki_cultural_categories'', ''dish_wiki_history'' | TextField | áno | hlavné atribúty jedla |
+| ''dish_wiki_title'', ''dish_matched_phrase'', ''dish_wiki_infobox_type'', ''dish_wiki_main_ingredients'' | TextField | áno | názov článku, prepojená časť názvu receptu, infobox, hlavné ingrediencie |
+| ''dish_wiki_page_id'', ''dish_wiki_title_exact'', ''dish_match_type'', ''dish_match_level'', ''dish_match_source'' | StringField | áno | presný filter na článok, kvalita prepojenia |
+| ''has_ingredient_wiki'', ''has_dish_wiki'' | StringField | áno | filter receptov s prepojením na Wikipédiu |
+| ''dish_origin'', ''wiki_text'' | TextField | nie | pôvod jedla v jednom poli, všetok Wikipedia text receptu |
+
+Textové polia sa ukladajú aj indexujú, pretože sa v nich hľadá a zároveň sa zobrazujú vo výsledku. Úvodné odseky ingrediencií a súhrnné polia sa iba indexujú, pretože ich text sa opakuje v tisíckach receptov (napr. článok Salt). Chýbajúce číselné hodnoty sa neindexujú ako nula, recept bez hodnotenia preto nevyhovie žiadnemu rozsahu a pri triedení sa zaradí na koniec.
+
+==== Typy dopytov ====
+
+^ Typ dopytu ^ Účel ^ Príklad ^ Počet zhôd ^
+| Fulltext | vyhľadávanie podľa slov | ''chicken rice'' | 4 560 |
+| Boolean AND | zhoda všetkých podmienok | ''chicken AND rice'' | 808 |
+| Boolean OR | zhoda aspoň jednej podmienky | ''chicken OR beef'' | 4 892 |
+| Boolean NOT | vylúčenie výsledkov | ''pasta AND NOT cheese'' | 389 |
+| Phrase | presná fráza | ''"chocolate cake"'' | 116 |
+| Fuzzy | tolerancia preklepov | ''lasanga~2'' | 116 |
+| Range | číselný interval | ''calories:[200 TO 500]'' | 8 225 |
+| Otvorený range | číselná hranica | ''protein:>=30'' | 4 105 |
+| Field-specific | konkrétne pole | ''name:chicken'' | 1 716 |
+| Kombinovaný | text a číselné podmienky | ''chicken AND calories:[200 TO 500]'' | 1 538 |
+
+Obohatený index umožňuje vyhľadávať aj podľa informácií, ktoré Food.com dáta neobsahujú:
+
+^ Dopyt ^ Počet zhôd ^
+| ''dish_wiki_origin_country:italy'' | 550 |
+| ''dish_wiki_cuisines:mexican'' | 291 |
+| ''dish_wiki_course:dessert'' | 905 |
+| ''dish_wiki_history:"middle ages"'' | 223 |
+| ''ing_wiki_categories:"root vegetables"'' | 8 813 |
+
+Wikipedia atribúty je možné kombinovať s atribútmi receptu. Dopyt ''ingredients:chicken AND dish_wiki_cuisines:mexican AND calories:<=400'' vráti 18 receptov s kuracím mäsom z mexickej kuchyne do 400 kcal. Výsledky je možné filtrovať bez vplyvu na skóre (''--filter'') a triediť podľa číselných polí (''--sort'').
+
+===== Vyhodnotenie a porovnanie =====
+
+==== Starý vs. nový index ====
+
+Starý index z prvého odovzdania spojí ''name'', ''description'', ''category'', ''ingredients'' a ''instructions'' do jedného textu a použije TF-IDF so skóre ''(1 + ln tf) · idf''. Nemá váhy polí, pozície slov ani číselné hodnoty, takže nepodporuje frázy, fuzzy, Boolean ani rozsahové dopyty. Nový index používa BM25, vážené polia, číselné typy a Wikipedia atribúty. Oba indexy obsahujú rovnakých 19 990 receptov.
+
+^ Vlastnosť ^ Starý index (TF-IDF) ^ Nový index (PyLucene, obohatený) ^
+| Model | (1 + ln tf) · idf | BM25 |
+| Polia | 1 spojený text | 68 (vážené, presné, číselné) |
+| Phrase / fuzzy / Boolean | nie | áno |
+| Číselný rozsah a triedenie | nie | áno |
+| Wikipedia atribúty | nie | áno |
+| Veľkosť indexu | 31,45 MB | 143,47 MB |
+| Čas zostavenia | 6,1 s | 118,4 s |
+| Načítanie pred prvým dopytom | 1,15 s | 0,07 s |
+| Priemerný čas dopytu (7 dopytov, 20 meraní) | 11,34 ms | 2,78 ms |
+
+Nový index je pri dopyte približne 4-krát rýchlejší. Starý index prechádza v Pythone celé zoznamy dokumentov pre každé slovo dopytu a pred prvým dopytom musí načítať celý JSON súbor do pamäte. Nový index je väčší a zostavuje sa dlhšie, pretože obsahuje Wikipedia atribúty, pozície slov a číselné hodnoty.
+
+Porovnanie konkrétnych dopytov:
+
+<code>
+chocolate cake
+
+starý (TF-IDF):
+1.  26.2179  S'Mores Drip Cake
+2.  26.1996  Princess Dress Cake Truffles
+3.  25.8304  Lisa's White Chocolate Strawberry Mousse Cake
+4.  25.7619  Chocolate Chocolate Pudding Cake with Chocolate Ganache
+5.  25.5614  Decadent Quintuple Chocolate Raspberry Layer Cake
+
+nový (PyLucene, BM25):
+1.  25.9246  GERMAN CHOCOLATE CAKE
+2.  25.7414  Darn Good Chocolate Cake ( Cake Mix Cake)
+3.  24.6725  Copycat Chocolate Lava Cake
+4.  24.5518  Mon Chéri Chocolate Cake
+5.  23.8419  Chocolate-Filled Angel Food Cake
+</code>
+
+<code>
+mexican chicken
+
+starý (TF-IDF):
+1.  20.4039  McCain Crispy Sweet Potato Fries With Mexican Chicken
+2.  19.7017  Brazilian Chicken and Black Beans and Rice
+3.  19.3153  EL POLLO CINCO DE MAYO – SLOW COOKER MEXICAN CHICKEN
+4.  19.3153  EL POLLO CINCO DE MAYO – SLOW COOKER MEXICAN CHICKEN
+5.  19.0209  Mexican Chicken
+
+nový (PyLucene, BM25):
+1.  20.9034  Stuffed Mexican Chicken
+2.  19.9060  Mexican Chicken
+3.  19.2903  McCain Crispy Sweet Potato Fries With Mexican Chicken
+4.  17.8234  Cheesy Mexican Chicken
+5.  17.5187  Mexican Chicken and Rice
+</code>
+
+Pri bežnom fulltextovom dopyte nájdu oba indexy takmer rovnaký počet dokumentov, líši sa však poradie. Starý index nenormalizuje dĺžku textu, preto uprednostňuje dlhé recepty s mnohými výskytmi slov dopytu (zdobené torty, „Princess Dress Cake Truffles“, brazílske jedlo pri ''mexican chicken''). BM25 normalizuje dĺžku poľa a vyššie zaradí recepty, ktoré majú slová dopytu priamo v názve. Najväčší rozdiel v kvalite však prinášajú nové typy dopytov: dopyty ako ''italian desserts'' alebo ''high protein breakfast'' starý index vôbec nedokáže vyjadriť, nový index ich rieši pomocou Wikipedia polí a číselných filtrov (pozri ďalšiu časť).
+
+==== Naše riešenie vs. Google a Food.com ====
+
+Porovnanie bolo spravené 1. 12. 2026 na siedmich dopytoch. Naše výsledky sú z obohateného PyLucene indexu, Google výsledky sú organické výsledky bez reklám a bez obmedzenia domény a Food.com výsledky sú z vyhľadávania na food.com. Google a Food.com dostali dopyt ako bežný text. Pri našom indexe bol dopyt prerobený do syntaxe Lucene tak, aby využil polia indexu. Pri jednoduchých dopytoch na konkrétne jedlo stačil fulltext.
+
+^ Dopyt ^ Náš index (Lucene) ^ Google ^ Food.com ^
+| chicken pasta | Chilled Oriental Chicken Pasta Salad | The Best Creamy Chicken Pasta Recipe | Creamy Cajun Chicken Pasta |
+| //fulltext// | Angel Chicken Pasta | 31 Easy Chicken Pasta Recipes for Any Night of the Week | Ro-tel Chicken Spaghetti |
+| | Delicious Chicken Pasta | Chicken Pasta Dish? : r/Cooking | Chicken Spaghetti |
+| chocolate cake | GERMAN CHOCOLATE CAKE | The Best Chocolate Cake Recipe {Ever} | Chocolate! Chocolate! Chocolate! Bundt Cake With Chocolate Glaze |
+| //fulltext// | Darn Good Chocolate Cake ( Cake Mix Cake) | Triple Chocolate Cake (Popular Recipe!) | Super Moist Chocolate Cake |
+| | Copycat Chocolate Lava Cake | Chocolate Cake | Hershey's Chocolate Cake With Frosting |
+| mexican chicken | Chilaquiles with Chicken | Your favorite Mexican chicken recipes? : r/Cooking | Crock Pot Creamy Mexican Chicken (Aka Fiesta Chicken) |
+| //ingredients:chicken AND dish_wiki_cuisines:mexican// | Spicy Sesame Chicken Fajitas | Mexican Shredded Chicken | Grilled Mexican Lime Chicken |
+| | Spicy Chimi Chicken Burrito | 45 Of The Best Authentic Mexican Chicken Recipes | Mexican Grilled Chicken |
+| italian desserts | Rainbow Swirl Semifreddo | List of Italian desserts and pastries | Three Ingredient Italian Sponge Cake |
+| //dish_wiki_course:dessert AND dish_origin:italy// | Lemon Gelato (for ice cream machine) | 21 Italian Dessert Recipes for Living La Dolce Vita | Italian Anise Cookies With Icing and Sprinkles |
+| | Strawberry Gelato | A regional chart of Italian desserts. What are your favorites, ... | Italian Love Cake |
+| root vegetable soup | Sinigang Soup | Country harvest root vegetable soup | Smoky Split Pea and Root Vegetable Soup |
+| //soup AND ing_wiki_categories:"root vegetables"// | Kielbasa Soup | Root Vegetable Soup | Broccoli, Chickpea and Root Vegetable Soup |
+| | Spicy Pork Soup | Root Vegetable Soup Recipe - NYT Cooking | Root Vegetable Soup |
+| high protein breakfast | Breakfast Burritos | 26 High-Protein Breakfasts for Any Day of the Week | Turkey Breakfast Sausage Patties |
+| //breakfast + filter protein:[25 TO 150]// | Breakfast Lasagna | Favorite high protein breakfasts? : r/Cooking | Low Carb Breakfast Balls |
+| | Pancake Breakfast Tacos | 17 dietitian approved high-protein breakfast ideas to cut ... | Hot Cocoa Mix |
+| lasanga | Lasagna Roll Ups | Easy Homemade Lasagna Recipe | Vegetable Lasanga |
+| //lasanga~2// | Lasagna | World's Best Lasagna Recipe (with Video) | Montana Starr's Signature Lasanga Rolls |
+| | Lasagna | Lasagna | Smokehouse Mesquite Lasanga |
+
+V tabuľke sú prvé tri výsledky. Pod názvom dopytu je kurzívou dopyt, ktorý dostal náš index.
+
+  * **chicken pasta, chocolate cake** - všetky tri systémy vracajú prevažne relevantné recepty. Náš index pri ''chicken pasta'' zaradil aj cestovinové šaláty bez kuracieho mäsa, Google kombinuje recepty so zbierkami a diskusiou z Redditu.
+  * **mexican chicken** - náš index vracia typické mexické kuracie jedlá (chilaquiles, fajitas, burrito). Mexickú kuchyňu recept sám neuvádza, pochádza z Wikipédie. Food.com vracia recepty s „Mexican Chicken“ v názve, prvým výsledkom Google je diskusia na Reddite.
+  * **italian desserts** - náš index aj Food.com vracajú iba talianske dezerty. Chod „dezert“ a taliansky pôvod pochádzajú z Wikipédie. Google vracia skôr prehľady a zoznamy než recepty.
+  * **root vegetable soup** - náš index vracia polievky, ktoré obsahujú ingredienciu z kategórie Root vegetables, ale koreňová zelenina nie je vždy hlavnou surovinou (Spicy Pork Soup). Google aj Food.com vracajú presne polievky z koreňovej zeleniny a sú tu lepšie.
+  * **high protein breakfast** - náš index vracia výdatné raňajky s aspoň 25 g bielkovín na porciu. Google vracia články a zbierky receptov, Food.com raňajkové jedlá z mäsa a vajec, ale aj Hot Cocoa Mix.
+  * **lasanga** - fuzzy dopyt nájde recepty na lasagne aj napriek preklepu, Google preklep automaticky opravil. Food.com preklep neopravil a vracia recepty s rovnakým preklepom v názve, medzi nimi aj omáčky.
+
+Pri dopytoch na konkrétne jedlo dáva náš index podobne dobré výsledky ako Google a Food.com už pri bežnom fulltextovom dopyte. Pri dopytoch, ktoré opisujú vlastnosť jedla, pomáhajú Wikipedia atribúty (pôvod, kuchyňa, chod), číselný filter (výživové hodnoty) a fuzzy vyhľadávanie (preklepy). Bez prerobenia do syntaxe Lucene, teda s rovnakým textom ako Google a Food.com, náš index pri ''italian desserts'', ''root vegetable soup'' a ''high protein breakfast'' vracal slané talianske jedlá, nápoj Root Beer Float a proteínové nápoje. Najslabší je náš index pri ''root vegetable soup''.
+
+Food.com vracia iba recepty a prehľadáva asi 15-krát viac receptov (298 131), preto má pri väčšine dopytov veľmi dobré výsledky. Nevie však opraviť preklep ani hľadať podľa pôvodu jedla. Google je silný pri bežnom texte a preklepoch, ale často vracia diskusie, prehľady a články bez receptu.
+
+===== Odkaz na GitHub =====
+
+GitHub: [[https://github.com/DOPLNIT|DOPLNIŤ]]
+
+ZIP: {{ :DOPLNIT:vinf-odovzdanie-2.zip |}}
+
+<code>
+docker compose build
+docker compose run --rm lucene build-enriched
+docker compose run --rm lucene search "chicken pasta" --include-wiki
+docker compose run --rm lucene search "dish_wiki_course:dessert AND dish_origin:italy"
+docker compose run --rm lucene search "breakfast" --filter "protein:[25 TO 150]"
+docker compose run --rm lucene search "lasanga~2"
+</code>
+
+Wikipedia dump (27 GB), Spark výstupy (2,2 GB) a Lucene indexy nie sú v repozitári kvôli veľkosti, vytvárajú sa príkazmi ''python main.py spark …'' a ''lucene build-enriched''.

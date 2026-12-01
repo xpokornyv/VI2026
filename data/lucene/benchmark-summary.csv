@@ -1,0 +1,8 @@
+metric,old_inverted_index,lucene_foodcom,lucene_enriched
+documents,19990,19990,19990
+indexed_fields,1,26,68
+index_size_bytes,31451440,30754814,143470536
+build_seconds,6.101,20.421,118.396
+init_overhead_seconds,1.153,0.952,0.069
+query_mean_ms (12 comparable),11.8678,2.3562,
+query_median_ms (12 comparable),11.2124,1.8777,

@@ -1,0 +1,4 @@
+# Python dependencies of the PyLucene module (installed in the Docker image).
+# PyLucene itself (lucene + JCC) is compiled from source in the Dockerfile.
+pyarrow==17.0.0
+requests>=2.31,<3

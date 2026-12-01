@@ -1,0 +1,17 @@
+# Keep the build context tiny: data and indexes are bind-mounted, never baked in.
+data/
+.venv/
+venv/
+**/__pycache__/
+**/*.pyc
+.git/
+.vscode/
+spark-warehouse/
+metastore_db/
+derby.log
+tests/
+docs/
+crawler/
+spark_pipeline/
+seeds/
+*.md

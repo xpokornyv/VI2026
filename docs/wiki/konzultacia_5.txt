@@ -1,0 +1,110 @@
+====== 5. Konzultácia - Evaluácia ======
+
+===== Porovnanie s Google a Food.com =====
+
+Porovnanie bolo spravené 1. 12. 2026 na siedmich dopytoch. Naše výsledky sú z finálneho PyLucene indexu (19 990 receptov obohatených o Wikipedia dáta). Google výsledky sú organické výsledky bez reklám a bez obmedzenia domény, Food.com výsledky sú z vyhľadávania na food.com.
+
+Google a Food.com dostali dopyt ako bežný text. Pri našom indexe bol dopyt prerobený do syntaxe Lucene tak, aby využil polia indexu (Wikipedia atribúty, číselné filtre, fuzzy vyhľadávanie). Pri jednoduchých dopytoch na konkrétne jedlo stačil bežný fulltextový dopyt. V tabuľkách je prvých päť výsledkov.
+
+==== chicken pasta ====
+
+Lucene: ''chicken pasta'' (fulltext, 4 941 výsledkov)
+
+^ # ^ Náš index (Lucene) ^ Google ^ Food.com ^
+| 1 | Chilled Oriental Chicken Pasta Salad | The Best Creamy Chicken Pasta Recipe | Creamy Cajun Chicken Pasta |
+| 2 | Angel Chicken Pasta | 31 Easy Chicken Pasta Recipes for Any Night of the Week | Ro-tel Chicken Spaghetti |
+| 3 | Delicious Chicken Pasta | Chicken Pasta Dish? : r/Cooking | Chicken Spaghetti |
+| 4 | Greek-Style Chicken Pasta Salad | Marry Me Chicken Pasta | Caesar Chicken Pasta |
+| 5 | Spinach Pasta Salad | Marry Me Chicken Pasta / The Maker Makes | Carmela's Chicken Rigatoni (Copycat Romano's Macaroni Grill) |
+
+Všetky tri systémy vracajú prevažne recepty na cestoviny s kuracím mäsom. Náš index medzi ne zaradil aj cestovinový šalát bez kuracieho mäsa (Spinach Pasta Salad). Google kombinuje recepty so zbierkami receptov a diskusiou z Redditu. Food.com vracia iba recepty, väčšinou varianty Cajun chicken pasta.
+
+==== chocolate cake ====
+
+Lucene: ''chocolate cake'' (fulltext, 3 644 výsledkov)
+
+^ # ^ Náš index (Lucene) ^ Google ^ Food.com ^
+| 1 | GERMAN CHOCOLATE CAKE | The Best Chocolate Cake Recipe {Ever} | Chocolate! Chocolate! Chocolate! Bundt Cake With Chocolate Glaze |
+| 2 | Darn Good Chocolate Cake ( Cake Mix Cake) | Triple Chocolate Cake (Popular Recipe!) | Super Moist Chocolate Cake |
+| 3 | Copycat Chocolate Lava Cake | Chocolate Cake | Hershey's Chocolate Cake With Frosting |
+| 4 | Mon Chéri Chocolate Cake | The Best Chocolate Cake | Zucchini Chocolate Cake |
+| 5 | Chocolate-Filled Angel Food Cake | One Bowl Chocolate Cake Recipe | Sue B's Chocolate Cake |
+
+Výsledky všetkých troch systémov sú relevantné. Náš index aj Food.com vracajú konkrétne recepty z Food.com, Google recepty z kuchárskych blogov a stránok ako Allrecipes.
+
+==== mexican chicken ====
+
+Lucene: ''ingredients:chicken AND dish_wiki_cuisines:mexican'' (51 výsledkov)
+
+^ # ^ Náš index (Lucene) ^ Google ^ Food.com ^
+| 1 | Chilaquiles with Chicken | Your favorite Mexican chicken recipes? : r/Cooking | Crock Pot Creamy Mexican Chicken (Aka Fiesta Chicken) |
+| 2 | Spicy Sesame Chicken Fajitas | Mexican Shredded Chicken | Grilled Mexican Lime Chicken |
+| 3 | Spicy Chimi Chicken Burrito | 45 Of The Best Authentic Mexican Chicken Recipes | Mexican Grilled Chicken |
+| 4 | Chicken Quesadillas | Mexican Chicken recipes | Make Ahead Mexican Chicken and Potatoes. |
+| 5 | Chicken Flautas | How to Make Mexican Shredded Chicken | Mexican Chicken - Paula and Jamie Deen |
+
+Náš index vracia typické mexické kuracie jedlá (chilaquiles, fajitas, burrito, quesadillas, flautas). Food.com vracia recepty s „Mexican Chicken“ v názve. Prvým výsledkom Google je diskusia na Reddite, nasledujú recepty a zbierky receptov.
+
+==== italian desserts ====
+
+Lucene: ''dish_wiki_course:dessert AND dish_origin:italy'' (28 výsledkov)
+
+^ # ^ Náš index (Lucene) ^ Google ^ Food.com ^
+| 1 | Rainbow Swirl Semifreddo | List of Italian desserts and pastries | Three Ingredient Italian Sponge Cake |
+| 2 | Lemon Gelato (for ice cream machine) | 21 Italian Dessert Recipes for Living La Dolce Vita | Italian Anise Cookies With Icing and Sprinkles |
+| 3 | Strawberry Gelato | A regional chart of Italian desserts. What are your favorites, ... | Italian Love Cake |
+| 4 | Sinfully Rich Almost Flourless Chocolate Cake | 20+ Authentic Italian Dessert Recipes | Anginetti (Italian Lemon Drop Cookies) |
+| 5 | Flourless Chocolate Cake | Trending Italian Desserts: 5 Sweet Treats to Try Today | Cake Mix Italian Cream Cake |
+
+Náš index vracia iba talianske dezerty (semifreddo, gelato, torta bez múky), podobne ako Food.com. Google vracia skôr prehľady a zoznamy (Wikipedia, rebríčky, diskusie) než recepty.
+
+==== root vegetable soup ====
+
+Lucene: ''soup AND ing_wiki_categories:"root vegetables"'' (1 042 výsledkov)
+
+^ # ^ Náš index (Lucene) ^ Google ^ Food.com ^
+| 1 | Sinigang Soup | Country harvest root vegetable soup | Smoky Split Pea and Root Vegetable Soup |
+| 2 | Kielbasa Soup | Root Vegetable Soup | Broccoli, Chickpea and Root Vegetable Soup |
+| 3 | Spicy Pork Soup | Root Vegetable Soup Recipe - NYT Cooking | Root Vegetable Soup |
+| 4 | Lamb Shank Soup | One-Pot Chunky Root Vegetable Soup | Weight Watchers Crock Pot Beef,barley and Root Vegetable Soup |
+| 5 | Crock Pot Chicken With Mushroom Soup | Hearty Root Vegetable Soup | Pureed Cauliflower and Root Vegetable Soup |
+
+Náš index vracia polievky, ktoré obsahujú ingredienciu z Wikipedia kategórie Root vegetables (zemiaky, mrkva, paštrnák). Koreňová zelenina však nie je vždy hlavnou surovinou, napríklad pri Spicy Pork Soup alebo Crock Pot Chicken With Mushroom Soup. Google aj Food.com vracajú presne polievky z koreňovej zeleniny.
+
+==== high protein breakfast ====
+
+Lucene: ''breakfast'' + filter ''protein:[25 TO 150]'' (166 výsledkov)
+
+^ # ^ Náš index (Lucene) ^ Google ^ Food.com ^
+| 1 | Breakfast Burritos | 26 High-Protein Breakfasts for Any Day of the Week | Turkey Breakfast Sausage Patties |
+| 2 | Breakfast Lasagna | Favorite high protein breakfasts? : r/Cooking | Low Carb Breakfast Balls |
+| 3 | Pancake Breakfast Tacos | 17 dietitian approved high-protein breakfast ideas to cut ... | Hot Cocoa Mix |
+| 4 | Breakfast Mac & Cheese | How to Build a High-Protein Breakfast | Baked Cheese Omelet |
+| 5 | Holiday "Egg Thing" Breakfast | 37 High-Protein Breakfasts | Bacon and Egg Sandwich |
+
+Náš index vracia výdatné raňajky, ktoré majú podľa výživových údajov aspoň 25 g bielkovín na porciu. Google vracia články a zbierky receptov s vysokým obsahom bielkovín a diskusiu z Redditu. Food.com vracia raňajkové jedlá z mäsa a vajec, ale aj Hot Cocoa Mix.
+
+==== lasanga ====
+
+Lucene: ''lasanga~2'' (fuzzy, 116 výsledkov)
+
+^ # ^ Náš index (Lucene) ^ Google ^ Food.com ^
+| 1 | Lasagna Roll Ups | Easy Homemade Lasagna Recipe | Vegetable Lasanga |
+| 2 | Lasagna | World's Best Lasagna Recipe (with Video) | Montana Starr's Signature Lasanga Rolls |
+| 3 | Lasagna | Lasagna | Smokehouse Mesquite Lasanga |
+| 4 | Butternut Squash Lasagna | The Best Lasagna Recipe Ever | Garlic-Herb Lasanga Sauce |
+| 5 | Mediterranean Lasagna | Lasagna Recipe | Simply Potatoes Irish Lasanga #5FIX |
+
+Dopyt obsahuje preklep. Fuzzy dopyt povolí rozdiel najviac dvoch znakov, takže náš index nájde recepty na lasagne. Google preklep automaticky opravil. Food.com preklep neopravil a vracia 8 receptov, ktoré majú rovnaký preklep v názve, medzi nimi aj dve omáčky.
+
+===== Zhrnutie =====
+
+Pri dopytoch na konkrétne jedlo dáva náš index podobne dobré výsledky ako Google a Food.com už pri bežnom fulltextovom dopyte. Pri dopytoch, ktoré opisujú vlastnosť jedla, pomáhajú polia indexu:
+  * Wikipedia atribúty pri pôvode a kuchyni (''italian desserts'', ''mexican chicken''),
+  * číselný filter pri výživových hodnotách (''high protein breakfast''),
+  * fuzzy vyhľadávanie pri preklepe (''lasanga'').
+
+Najslabší je náš index pri ''root vegetable soup''. Kategória ingrediencie nezaručí, že je koreňová zelenina hlavnou surovinou polievky.
+
+Food.com vracia iba recepty a prehľadáva asi 15-krát viac receptov (298 131), preto má pri väčšine dopytov veľmi dobré výsledky. Nevie však opraviť preklep ani hľadať podľa pôvodu jedla. Google je silný pri bežnom texte a preklepoch, ale často vracia diskusie, prehľady a články bez receptu.
+
